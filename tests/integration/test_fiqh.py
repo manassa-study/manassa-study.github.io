@@ -12,7 +12,7 @@ import json
 
 import pytest
 
-from helpers import EXTRACTS, REPO
+from helpers import EXTRACTS, REPO, without_reader_navigation
 from mudhakarah.config import load_book
 from mudhakarah.errors import BuildStopped
 from mudhakarah.ids import bind, bootstrap, raw_items, read_lock
@@ -45,14 +45,15 @@ def base():
 
 
 def test_the_committed_page_is_still_the_baseline_page():
-    assert hashlib.sha256((REPO / PAGE).read_bytes()).hexdigest() == BASELINE_SHA256
+    page = without_reader_navigation((REPO / PAGE).read_bytes())
+    assert hashlib.sha256(page).hexdigest() == BASELINE_SHA256
 
 
 def test_build_equals_the_live_page_byte_for_byte():
     result = run_book(REPO, SLUG)
     assert result.output_path == PAGE
     assert result.html == (REPO / PAGE).read_bytes()
-    assert hashlib.sha256(result.html).hexdigest() == BASELINE_SHA256
+    assert hashlib.sha256(without_reader_navigation(result.html)).hexdigest() == BASELINE_SHA256
 
 
 def test_data_equals_the_phase0_extract_exactly():

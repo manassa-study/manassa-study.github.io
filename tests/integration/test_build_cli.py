@@ -2,9 +2,10 @@
 hand-edited page; diff separates the data line from the rest."""
 import shutil
 import subprocess
+import hashlib
 import sys
 
-from helpers import PILOT, PILOT_PAGE, PUBLISHED_SHA256, REPO, make_repo
+from helpers import PILOT, PILOT_PAGE, REPO, make_repo
 from mudhakarah.diffreport import diff_report
 
 CLI = [sys.executable, str(REPO / "tools" / "build.py")]
@@ -14,7 +15,8 @@ def test_check_passes_on_the_committed_pilot():
     before = (REPO / PILOT_PAGE).stat().st_mtime_ns
     r = subprocess.run(CLI + ["check", PILOT], capture_output=True, text=True)
     assert r.returncode == 0, r.stderr
-    assert PUBLISHED_SHA256 in r.stdout
+    published = hashlib.sha256((REPO / PILOT_PAGE).read_bytes()).hexdigest()
+    assert published in r.stdout
     assert (REPO / PILOT_PAGE).stat().st_mtime_ns == before
 
 

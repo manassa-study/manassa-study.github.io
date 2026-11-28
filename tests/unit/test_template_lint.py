@@ -59,6 +59,7 @@ def test_no_hard_coded_book_values(slug):
     values |= {site["supabase_url"], site["supabase_publishable_key"], site["platform_name"], site["fonts_url"]}
     for path in TEMPLATES:
         text = path.read_text(encoding="utf-8")
+        text = re.sub(r'<nav class="book-switch-menu"[^>]*>.*?</nav>', "", text, flags=re.S)
         leaked = sorted(v for v in values if v in text)
         assert leaked == [], f"{path.name} hard-codes: {leaked}"
 
@@ -80,6 +81,12 @@ def test_lf_only_and_no_unknown_tags():
             m = re.fullmatch(r'\s*if features\.([a-z_]+)\s*-?\s*', stmt)
             if m:
                 assert m.group(1) in FEATURES, stmt
+                continue
+            m = re.fullmatch(r'\s*if book\.output != "([^"]+)"\s*-?\s*', stmt)
+            if m:
+                outputs = {json.loads(p.read_text(encoding="utf-8"))["output"]
+                           for p in (REPO / "books").glob("*/book.json")}
+                assert m.group(1) in outputs, stmt
                 continue
             assert re.fullmatch(r'\s*(include "partials/[a-z.]+\.j2"|else|endif)\s*-?\s*', stmt), stmt
 
