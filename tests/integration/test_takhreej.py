@@ -5,7 +5,7 @@ import re
 
 import pytest
 
-from helpers import EXTRACTS, REPO
+from helpers import EXTRACTS, REPO, without_reader_navigation
 from mudhakarah.config import load_book
 from mudhakarah.ids import bootstrap, read_lock
 from mudhakarah.loaders import load_content
@@ -36,8 +36,8 @@ def test_phase0_extract_is_the_recorded_file():
 def test_build_is_byte_identical_to_the_published_baseline():
     result = run_book(REPO, SLUG)
     assert result.output_path == PAGE
-    assert hashlib.sha256(result.html).hexdigest() == BASELINE_SHA256
     assert result.html == (REPO / PAGE).read_bytes()
+    assert hashlib.sha256(without_reader_navigation(result.html)).hexdigest() == BASELINE_SHA256
 
 
 def test_reconstructed_sources_round_trip_to_the_verified_extract(base):

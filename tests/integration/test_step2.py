@@ -16,7 +16,7 @@ import json
 
 import pytest
 
-from helpers import GOLDEN, PILOT, PILOT_PAGE, PILOT_SHA256, REPO, STEP2_GOLDEN, make_repo
+from helpers import GOLDEN, PILOT, PILOT_PAGE, PILOT_SHA256, REPO, STEP2_GOLDEN, make_repo, without_reader_navigation
 from mudhakarah import TOOL_VERSION
 from mudhakarah.config import STEP2_CHANGES
 from mudhakarah.pipeline import run_book
@@ -79,15 +79,16 @@ def test_every_approved_change_has_its_expected_diff():
 
 def test_with_no_switch_on_the_pilot_still_builds_to_the_baseline(tmp_path):
     html = build(tmp_path, [])
-    assert html == BASELINE.read_bytes()
-    assert hashlib.sha256(html).hexdigest() == PILOT_SHA256
-    assert len(html) == 408_561
+    legacy = without_reader_navigation(html)
+    assert legacy == BASELINE.read_bytes()
+    assert hashlib.sha256(legacy).hexdigest() == PILOT_SHA256
+    assert len(legacy) == 408_561
 
 
 @pytest.mark.parametrize("change", sorted(APPROVED))
 def test_each_change_alone_differs_from_the_baseline_only_by_its_diff(tmp_path, change):
     baseline = BASELINE.read_text(encoding="utf-8")
-    assert build(tmp_path, [change]).decode("utf-8") == apply(baseline, change)
+    assert without_reader_navigation(build(tmp_path, [change]).decode("utf-8")) == apply(baseline, change)
 
 
 def test_the_books_switches_give_the_step2_golden_page(tmp_path):
@@ -96,12 +97,12 @@ def test_the_books_switches_give_the_step2_golden_page(tmp_path):
         if change in book_switches():
             expected = apply(expected, change)
     assert STEP2_GOLDEN.read_text(encoding="utf-8") == expected
-    assert build(tmp_path, book_switches()) == STEP2_GOLDEN.read_bytes()
+    assert without_reader_navigation(build(tmp_path, book_switches())) == STEP2_GOLDEN.read_bytes()
 
 
 def test_the_committed_page_is_the_step2_golden_page():
-    assert (REPO / PILOT_PAGE).read_bytes() == STEP2_GOLDEN.read_bytes()
-    assert run_book(REPO, PILOT).html == STEP2_GOLDEN.read_bytes()
+    assert without_reader_navigation((REPO / PILOT_PAGE).read_bytes()) == STEP2_GOLDEN.read_bytes()
+    assert without_reader_navigation(run_book(REPO, PILOT).html) == STEP2_GOLDEN.read_bytes()
 
 
 def test_s2_3_moves_every_listed_word_out_of_the_app_script_body():

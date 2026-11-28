@@ -1,5 +1,6 @@
 """Shared test helpers."""
 import hashlib
+import re
 import shutil
 from pathlib import Path
 
@@ -13,6 +14,17 @@ GOLDEN = REPO / "tests" / "golden"
 # changes the book has turned on (tests/integration/test_step2.py).
 STEP2_GOLDEN = GOLDEN / "MunazaraRashidiyaAQU.step2.html"
 PUBLISHED_SHA256 = hashlib.sha256(STEP2_GOLDEN.read_bytes()).hexdigest()
+
+
+def without_reader_navigation(page):
+    """Remove the separately tested reader navigation to compare legacy book output."""
+    is_bytes = isinstance(page, bytes)
+    text = page.decode("utf-8") if is_bytes else page
+    text = re.sub(r'<div class="book-switch-wrap">.*?</div>\s*(?=<div class="shell">)', "", text, flags=re.S)
+    text = re.sub(r'\n\.book-switch-wrap\{.*?\.book-switch-menu a:hover\{[^\n]*\}', "", text, flags=re.S)
+    text = text.replace('<a class="brand" href="/" aria-label="منصة المذاكرة، الصفحة الرئيسية">',
+                        '<a class="brand" href="#home">')
+    return text.encode("utf-8") if is_bytes else text
 
 
 def make_repo(tmp_path, books=(), published=True):
