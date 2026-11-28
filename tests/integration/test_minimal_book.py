@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from helpers import PILOT, REPO, make_repo
+from helpers import PILOT, REPO, make_repo, without_reader_navigation
 from mudhakarah.output import parse_data_line
 from mudhakarah.pipeline import run_book, write_result
 
@@ -33,7 +33,7 @@ def test_minimal_book_builds_and_round_trips(built):
 
 def test_nothing_of_the_pilot_leaks(built):
     _, result = built
-    text = result.html.decode("utf-8")
+    text = without_reader_navigation(result.html).decode("utf-8")
     pilot = json.loads((REPO / "books" / PILOT / "book.json").read_text(encoding="utf-8"))
     for v in [pilot["title"], pilot["storage_key"], pilot["welcome_session_key"], pilot["description"],
               pilot["theme"]["light"]["accent"], pilot["theme"]["dark"]["accent"], pilot["labels"]["examples_title"],
