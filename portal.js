@@ -9,7 +9,8 @@ var BOOKS=[
  {key:"munazara-rashidiya-v1",title:"المناظرة الرشيدية",href:"/mantiq/MunazaraRashidiyaAQU.html",topicIds:idsThrough("t",27),cardIds:idsThrough("",169)},
  {key:"tafsir-muqaran-v1",title:"دراسة التفسير المقارن",href:"/Tafseer/TafseerMaqaranAQU.html",topicIds:idsThrough("t",22),cardIds:idsFrom([1,2,3,4,5,6,7,8,9,10,11,12,13,14,101,102,103,104,105,106,107,108,109,110,111,112])},
  {key:"takhreej-asaneed-v1",title:"التخريج ودراسة الأسانيد",href:"/hadith/TakhreejAsaneedAQU.html",topicIds:idsThrough("t",29),cardIds:idsThrough("",163)},
- {key:"tareekh-tafseer-v1",title:"دراسة تاريخ التفسير",href:"/Tafseer/TareekhTafseerAQU.html",topicIds:idsThrough("t",43),cardIds:idsThrough("",179)}
+ {key:"tareekh-tafseer-v1",title:"دراسة تاريخ التفسير",href:"/Tafseer/TareekhTafseerAQU.html",topicIds:idsThrough("t",43),cardIds:idsThrough("",179)},
+ {key:"tajweed-3-v1",title:"التلاوة والحفظ والتجويد ٣",href:"/Tafseer/Tajweed3AQU.html",topicIds:idsThrough("t",22),cardIds:idsThrough("",118)}
 ];
 var $=function(id){return document.getElementById(id)};
 var client=null,currentUser=null,currentSessionKey=undefined,sessionGeneration=0,activeRequest=null,renderedSessionKey=null,authEventSeen=false;
