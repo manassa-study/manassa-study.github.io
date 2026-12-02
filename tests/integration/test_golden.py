@@ -5,7 +5,8 @@ page differs from it only by the approved step-2 changes, is in test_step2.py.""
 import hashlib
 import json
 
-from helpers import GOLDEN, PILOT, PILOT_PAGE, PILOT_SHA256, PUBLISHED_SHA256, REPO, without_reader_navigation
+from helpers import (GOLDEN, PILOT, PILOT_PAGE, PILOT_SHA256, PUBLISHED_SHA256, REPO, without_dedication,
+                     without_reader_navigation)
 from mudhakarah.output import parse_data_line
 from mudhakarah.pipeline import run_book
 
@@ -22,7 +23,12 @@ def test_pilot_build_equals_committed_page():
     result = _build()
     assert result.output_path == PILOT_PAGE
     assert result.html == (REPO / PILOT_PAGE).read_bytes()
-    assert hashlib.sha256(without_reader_navigation(result.html)).hexdigest() == PUBLISHED_SHA256
+    assert hashlib.sha256(without_dedication(without_reader_navigation(result.html))).hexdigest() == PUBLISHED_SHA256
+
+
+def test_pilot_welcome_names_the_teacher():
+    html = (REPO / PILOT_PAGE).read_text(encoding="utf-8")
+    assert html.count('<b class="wel-dr">الشيخ عبد الرحمن عارف علي المدني</b> الذي درّسني هذا الكتاب:') == 1
 
 
 def test_data_line_equals_phase0_extract_exactly():
