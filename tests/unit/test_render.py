@@ -78,7 +78,7 @@ def test_feature_blocks_follow_the_book():
     fiqh = json.loads((REPO / "books" / "madkhal-fiqh" / "book.json").read_text(encoding="utf-8"))
     takhreej = json.loads((REPO / "books" / "takhreej-asaneed" / "book.json").read_text(encoding="utf-8"))
     tafseer = json.loads((REPO / "books" / "tareekh-tafseer" / "book.json").read_text(encoding="utf-8"))
-    assert page_features(pilot) == {"dedication_card": False, "item_topics": True,
+    assert page_features(pilot) == {"dedication_card": True, "item_topics": True,
                                     "example_ayah_plain": False, "author_first_segment": False,
                                     "fold_examples": False, "author_institution": False, "book_drill": False}
     assert page_features(fiqh) == {"dedication_card": True, "item_topics": False,
