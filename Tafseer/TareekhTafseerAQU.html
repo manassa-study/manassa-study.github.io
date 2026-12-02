@@ -668,6 +668,7 @@ main{min-width:0}
 
         <a href="/Tafseer/TafseerMaqaranAQU.html">دراسة التفسير المقارن</a>
       </section>
+      <section><b>ملخصات PDF</b><a href="/Tafseer/summary.html?c=manahij">مناهج المفسرين</a><a href="/Tafseer/summary.html?c=usool">أصول كتابة البحث العلمي</a></section>
       <section><b>الحديث وعلومه</b><a href="/hadith/TakhreejAsaneedAQU.html">التخريج ودراسة الأسانيد</a></section>
       <section><b>الفقه وأصوله</b><a href="/fiqh/MadkhalFiqhAQU.html">المدخل إلى الفقه الإسلامي</a></section>
       <section><b>المنطق والمناظرة</b><a href="/mantiq/MunazaraRashidiyaAQU.html">المناظرة الرشيدية</a></section>
@@ -1583,7 +1584,7 @@ details.blk:not([open])>summary::after{content:"عرض";flex:none;align-self:cen
 .selftest>summary::before{order:-1}
 .car{width:28px;height:28px;background-size:15px;align-self:center;margin-inline-start:auto;transform:rotate(180deg)}
 .nd.hasc.closed>.row1 .car,.recall .nd.hasc:not(.open)>.row1 .car{transform:none}
-.book-switch-wrap{max-width:1360px;margin:0 auto;padding:8px 16px 0}
+.book-switch-wrap{max-width:1480px;margin:0 auto;padding:8px 16px 0}
 .book-switch{position:relative;width:max-content;z-index:45}
 .book-switch>summary{cursor:pointer;list-style:none}
 .book-switch>summary::-webkit-details-marker{display:none}
@@ -1592,6 +1593,12 @@ details.blk:not([open])>summary::after{content:"عرض";flex:none;align-self:cen
 .book-switch-menu b{display:block;padding:7px 8px 3px;color:var(--muted);font-size:12px}
 .book-switch-menu a{display:block;padding:7px 8px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:13.5px;line-height:1.5}
 .book-switch-menu a:hover{background:var(--surface-2)}
+/* reader-layout:start (wider desktop layout and larger reading text) */
+.topbar-in,.shell{max-width:1480px}
+.reading{max-width:none}
+@media (min-width:1000px){body{font-size:16px}.reading{font-size:calc(21px*var(--scale));line-height:2.05}.blk h3{font-size:calc(17.5px*var(--scale))}.qtext{font-size:calc(17px*var(--scale))}.opt{font-size:calc(15.5px*var(--scale))}.lead{font-size:15.5px}}
+@media (min-width:1600px){.reading{font-size:calc(22px*var(--scale))}}
+/* reader-layout:end */
 </style>
 <script src="https://manassa-study.github.io/report.js" defer></script>
 </body></html>
