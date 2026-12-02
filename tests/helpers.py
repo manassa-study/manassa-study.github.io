@@ -28,6 +28,16 @@ def without_reader_navigation(page):
     return text.encode("utf-8") if is_bytes else text
 
 
+def without_dedication(page):
+    """Remove the pilot's teacher dedication card (book.json "dedication", added after the
+    step-2 golden page) so the page can still be compared with the golden pages."""
+    is_bytes = isinstance(page, bytes)
+    text = page.decode("utf-8") if is_bytes else page
+    text, n = re.subn(r'    <div class="wel-dua">\n.*?\n    </div>\n', "", text, count=1, flags=re.S)
+    assert n == 1, "dedication card not found"
+    return text.encode("utf-8") if is_bytes else text
+
+
 def make_repo(tmp_path, books=(), published=True):
     """A scratch repository holding platform/, _config.yml, the named fixture or real
     books and (by default) every published file of the baseline, as in the real one."""

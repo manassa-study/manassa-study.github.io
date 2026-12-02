@@ -16,7 +16,8 @@ import json
 
 import pytest
 
-from helpers import GOLDEN, PILOT, PILOT_PAGE, PILOT_SHA256, REPO, STEP2_GOLDEN, make_repo, without_reader_navigation
+from helpers import (GOLDEN, PILOT, PILOT_PAGE, PILOT_SHA256, REPO, STEP2_GOLDEN, make_repo, without_dedication,
+                     without_reader_navigation)
 from mudhakarah import TOOL_VERSION
 from mudhakarah.config import STEP2_CHANGES
 from mudhakarah.pipeline import run_book
@@ -61,6 +62,8 @@ def build(tmp_path, switches):
     path = root / "books" / PILOT / "book.json"
     book = json.loads(path.read_text(encoding="utf-8"))
     book.setdefault("features", {})["step2"] = list(switches)
+    book["features"]["dedication_card"] = False  # not a step-2 change; see without_dedication
+    book.pop("dedication", None)
     path.write_text(json.dumps(book, ensure_ascii=False), encoding="utf-8")
     return run_book(root, PILOT).html
 
@@ -101,8 +104,8 @@ def test_the_books_switches_give_the_step2_golden_page(tmp_path):
 
 
 def test_the_committed_page_is_the_step2_golden_page():
-    assert without_reader_navigation((REPO / PILOT_PAGE).read_bytes()) == STEP2_GOLDEN.read_bytes()
-    assert without_reader_navigation(run_book(REPO, PILOT).html) == STEP2_GOLDEN.read_bytes()
+    assert without_dedication(without_reader_navigation((REPO / PILOT_PAGE).read_bytes())) == STEP2_GOLDEN.read_bytes()
+    assert without_dedication(without_reader_navigation(run_book(REPO, PILOT).html)) == STEP2_GOLDEN.read_bytes()
 
 
 def test_s2_3_moves_every_listed_word_out_of_the_app_script_body():
