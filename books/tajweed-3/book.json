@@ -12,7 +12,13 @@
   "structure_summary": "خمسة أبواب · اثنان وعشرون درساً · ",
   "content": {
     "loader": "python",
-    "files": ["j1.py", "j2.py", "j3.py", "j4.py", "j5.py"],
+    "files": [
+      "j1.py",
+      "j2.py",
+      "j3.py",
+      "j4.py",
+      "j5.py"
+    ],
     "symbols": {
       "meta": "META",
       "cards": "FC",
@@ -23,15 +29,33 @@
       "capsules": "CAPS"
     },
     "chapters": [
-      {"symbol": "CH1", "quiz_name": "علاقات الحروف والإدغام"},
-      {"symbol": "CH2", "quiz_name": "الوقف والابتداء"},
-      {"symbol": "CH3", "quiz_name": "الوقف على أواخر الكلم"},
-      {"symbol": "CH4", "quiz_name": "همزة الوصل"},
-      {"symbol": "CH5", "quiz_name": "الرسم والضبط"}
+      {
+        "symbol": "CH1",
+        "quiz_name": "علاقات الحروف والإدغام"
+      },
+      {
+        "symbol": "CH2",
+        "quiz_name": "الوقف والابتداء"
+      },
+      {
+        "symbol": "CH3",
+        "quiz_name": "الوقف على أواخر الكلم"
+      },
+      {
+        "symbol": "CH4",
+        "quiz_name": "همزة الوصل"
+      },
+      {
+        "symbol": "CH5",
+        "quiz_name": "الرسم والضبط"
+      }
     ],
     "extras": []
   },
-  "quiz": {"shuffle": "sequential", "seed": 1447},
+  "quiz": {
+    "shuffle": "sequential",
+    "seed": 1447
+  },
   "labels": {
     "examples_title": "الأمثلة القرآنية",
     "examples_short": "الأمثلة",
@@ -47,39 +71,51 @@
   },
   "search": {
     "placeholder": "ابحث: الإدغام الناقص، الوقف الكافي، الروم، همزة الوصل...",
-    "suggestions": ["المتجانسان", "الإدغام الناقص", "اللام الشمسية", "الوقف الكافي", "السكت", "الإشمام", "همزة الوصل", "الصفر المستطيل"]
+    "suggestions": [
+      "المتجانسان",
+      "الإدغام الناقص",
+      "اللام الشمسية",
+      "الوقف الكافي",
+      "السكت",
+      "الإشمام",
+      "همزة الوصل",
+      "الصفر المستطيل"
+    ]
   },
   "theme": {
     "light": {
-      "accent": "#0f6b5c",
+      "accent": "#9b2335",
       "accent_ink": "#ffffff",
-      "accent_soft": "#dcefe9",
-      "hero_1": "#06342c",
-      "hero_2": "#0f6b5c",
-      "paper": "#f2f6f4",
+      "accent_soft": "#f7e1e4",
+      "hero_1": "#3d0a14",
+      "hero_2": "#9b2335",
+      "paper": "#f8f2f3",
       "surface": "#ffffff",
-      "surface_2": "#e3ece8",
-      "line": "#cddcd6"
+      "surface_2": "#f0e2e5",
+      "line": "#e4cfd3"
     },
     "dark": {
-      "accent": "#6fd1bb",
-      "accent_ink": "#04241e",
-      "accent_soft": "#163a33",
-      "hero_1": "#03140f",
-      "hero_2": "#0c3a31",
-      "paper": "#0d1412",
-      "surface": "#141d1a",
-      "surface_2": "#1c2824",
-      "line": "#2c3c37"
+      "accent": "#f29aa6",
+      "accent_ink": "#2e0710",
+      "accent_soft": "#3d1a20",
+      "hero_1": "#17050a",
+      "hero_2": "#4a1220",
+      "paper": "#130d0e",
+      "surface": "#1d1416",
+      "surface_2": "#281c1f",
+      "line": "#402d31"
     },
-    "browser_theme_color": "#06342c"
+    "browser_theme_color": "#3d0a14"
   },
   "features": {
     "fold_examples": true,
     "example_ayah_plain": true,
     "author_first_segment": true,
-    "dedication_card": false,
+    "dedication_card": true,
     "author_institution": true
+  },
+  "dedication": {
+    "teacher": "د. شعيب إدريس"
   },
   "display_title": "التجويد ٣"
 }
