@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "slug": "tajweed-3",
+  "title": "التلاوة والحفظ والتجويد ٣",
+  "output": "Tafseer/Tajweed3AQU.html",
+  "og_image": "og-image.jpg",
+  "description": "مقرر التلاوة والحفظ والتجويد ٣ على كتاب «المنير في أحكام التجويد»: علاقات الحروف والإدغام، والوقف والابتداء، والوقف على أواخر الكلم، وهمزة الوصل، والرسم والضبط. ملخصات وأمثلة قرآنية وخرائط وبطاقات وأسئلة.",
+  "storage_key": "tajweed-3-v1",
+  "welcome_session_key": "tajweed3-wel",
+  "brand_mark": "ج",
+  "page_range": "ص ١١٧ - ٢٧٠",
+  "structure_summary": "خمسة أبواب · اثنان وعشرون درساً · ",
+  "content": {
+    "loader": "python",
+    "files": [
+      "j1.py",
+      "j2.py",
+      "j3.py",
+      "j4.py",
+      "j5.py"
+    ],
+    "symbols": {
+      "meta": "META",
+      "cards": "FC",
+      "questions": "QRAW",
+      "examples": "EX",
+      "tables": "TB",
+      "maps": "MM",
+      "capsules": "CAPS"
+    },
+    "chapters": [
+      {
+        "symbol": "CH1",
+        "quiz_name": "علاقات الحروف والإدغام"
+      },
+      {
+        "symbol": "CH2",
+        "quiz_name": "الوقف والابتداء"
+      },
+      {
+        "symbol": "CH3",
+        "quiz_name": "الوقف على أواخر الكلم"
+      },
+      {
+        "symbol": "CH4",
+        "quiz_name": "همزة الوصل"
+      },
+      {
+        "symbol": "CH5",
+        "quiz_name": "الرسم والضبط"
+      }
+    ],
+    "extras": []
+  },
+  "quiz": {
+    "shuffle": "sequential",
+    "seed": 1447
+  },
+  "labels": {
+    "examples_title": "الأمثلة القرآنية",
+    "examples_short": "الأمثلة",
+    "examples_count_noun": "مثالاً",
+    "examples_in_lesson": "أمثلة هذا الدرس",
+    "review_subtitle": "المصطلحات والفروق والأقسام والأحكام في مكان واحد",
+    "tables_count_suffix": "جداول",
+    "disclosure_label": "عرض ▾"
+  },
+  "welcome": {
+    "aim": "إتقان تلاوة كتابه الكريم",
+    "study_line": "قراءة الدروس بالترتيب مع الأمثلة القرآنية وأسئلة"
+  },
+  "search": {
+    "placeholder": "ابحث: الإدغام الناقص، الوقف الكافي، الروم، همزة الوصل...",
+    "suggestions": [
+      "المتجانسان",
+      "الإدغام الناقص",
+      "اللام الشمسية",
+      "الوقف الكافي",
+      "السكت",
+      "الإشمام",
+      "همزة الوصل",
+      "الصفر المستطيل"
+    ]
+  },
+  "theme": {
+    "light": {
+      "accent": "#9b2335",
+      "accent_ink": "#ffffff",
+      "accent_soft": "#f7e1e4",
+      "hero_1": "#3d0a14",
+      "hero_2": "#9b2335",
+      "paper": "#f8f2f3",
+      "surface": "#ffffff",
+      "surface_2": "#f0e2e5",
+      "line": "#e4cfd3"
+    },
+    "dark": {
+      "accent": "#f29aa6",
+      "accent_ink": "#2e0710",
+      "accent_soft": "#3d1a20",
+      "hero_1": "#17050a",
+      "hero_2": "#4a1220",
+      "paper": "#130d0e",
+      "surface": "#1d1416",
+      "surface_2": "#281c1f",
+      "line": "#402d31"
+    },
+    "browser_theme_color": "#3d0a14"
+  },
+  "features": {
+    "fold_examples": true,
+    "example_ayah_plain": true,
+    "author_first_segment": true,
+    "dedication_card": true,
+    "author_institution": true
+  },
+  "dedication": {
+    "teacher": "د. شعيب إدريس"
+  },
+  "display_title": "التجويد ٣"
+}

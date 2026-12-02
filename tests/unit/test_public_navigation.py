@@ -14,6 +14,7 @@ READERS = (
     "fiqh/MadkhalFiqhAQU.html",
     "mantiq/MunazaraRashidiyaAQU.html",
     "Tafseer/TafseerMaqaranAQU.html",
+    "Tafseer/Tajweed3AQU.html",
 )
 
 
