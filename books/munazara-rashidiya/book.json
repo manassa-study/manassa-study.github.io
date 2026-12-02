@@ -102,7 +102,8 @@
     "browser_theme_color": "#3b1d06"
   },
   "dedication": {
-    "teacher": "الشيخ عبد الرحمن عارف علي المدني"
+    "teacher": "الشيخ عبد الرحمن عارف علي المدني",
+    "taught": "هذا الكتاب"
   },
   "features": {
     "dedication_card": true,

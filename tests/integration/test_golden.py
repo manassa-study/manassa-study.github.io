@@ -28,7 +28,7 @@ def test_pilot_build_equals_committed_page():
 
 def test_pilot_welcome_names_the_teacher():
     html = (REPO / PILOT_PAGE).read_text(encoding="utf-8")
-    assert html.count('<b class="wel-dr">الشيخ عبد الرحمن عارف علي المدني</b>') == 1
+    assert html.count('<b class="wel-dr">الشيخ عبد الرحمن عارف علي المدني</b> الذي درّسني هذا الكتاب:') == 1
 
 
 def test_data_line_equals_phase0_extract_exactly():
