@@ -228,6 +228,7 @@ BOOKS = [
     ("tafsir-muqaran-v1", "t1", "1"),
     ("takhreej-asaneed-v1", "t1", "1"),
     ("tareekh-tafseer-v1", "t1", "1"),
+    ("tajweed-3-v1", "t1", "1"),
 ]
 
 
@@ -263,8 +264,8 @@ def test_only_published_topic_and_card_ids_count_for_each_book_and_totals(browse
                 assert stats.nth(0).inner_text() == localized(1)
                 assert stats.nth(1).inner_text() == localized(2 if index == 2 else 1)
             summary = page.locator("#summary-grid .metric strong")
-            assert summary.nth(0).inner_text() == localized(5)
-            assert summary.nth(1).inner_text() == localized(6)
+            assert summary.nth(0).inner_text() == localized(6)
+            assert summary.nth(1).inner_text() == localized(7)
             assert errors == []
         finally:
             context.close()
