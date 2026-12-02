@@ -172,7 +172,7 @@ BOOK_FIELDS = {
                                 "suggestions": F("list", check=_nonempty_list, items=F("str"))}),
     "theme": F("dict", fields={"light": _theme_mode(), "dark": _theme_mode(),
                                "browser_theme_color": F("str", check=_colour)}),
-    "dedication": F("dict", required=False, fields={"teacher": F("str")}),
+    "dedication": F("dict", required=False, fields={"teacher": F("str"), "taught": F("str", required=False)}),
     "features": F("dict", required=False, fields={
         "dedication_card": F("bool", required=False),
         "example_ayah_plain": F("bool", required=False),
