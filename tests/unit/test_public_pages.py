@@ -63,7 +63,7 @@ def test_team_page_uses_only_the_verified_publicly_named_contributor():
     text = (REPO / "team.html").read_text(encoding="utf-8")
     assert "محمد بلال البلوشي" in text
     assert "إعداد وتصميم المنصة" in text
-    assert "لا نضيف أسماء أو أدواراً أو مؤهلات" in text
+    assert "لا نضيف أسماء" not in text
 
 
 def test_privacy_copy_matches_reader_and_feedback_implementation():
@@ -81,7 +81,8 @@ def test_privacy_copy_matches_reader_and_feedback_implementation():
     assert "Google Forms" in text
     assert "location.href" in feedback and 'fetch("https://docs.google.com/forms' in feedback
     assert "حقل التواصل اختياري" in text
-    assert "لم أتحقق من مدد الاحتفاظ" in text
+    assert "لم أتحقق" not in text
+    assert "طلب الحذف" in text
     assert "مسح تقدّمي في هذا المقرر" in text
     assert "البريد الإلكتروني إن توفر" in text and "الاسم إن توفر" in text
     assert "last_seen" in text

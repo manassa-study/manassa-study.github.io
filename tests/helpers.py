@@ -22,6 +22,7 @@ def without_reader_navigation(page):
     text = page.decode("utf-8") if is_bytes else page
     text = re.sub(r'<div class="book-switch-wrap">.*?</div>\s*(?=<div class="shell">)', "", text, flags=re.S)
     text = re.sub(r'\n\.book-switch-wrap\{.*?\.book-switch-menu a:hover\{[^\n]*\}', "", text, flags=re.S)
+    text = re.sub(r'\n/\* reader-layout:start .*?/\* reader-layout:end \*/', "", text, flags=re.S)
     text = text.replace('<a class="brand" href="/" aria-label="منصة المذاكرة، الصفحة الرئيسية">',
                         '<a class="brand" href="#home">')
     return text.encode("utf-8") if is_bytes else text
