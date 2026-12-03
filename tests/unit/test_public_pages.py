@@ -70,8 +70,8 @@ def test_privacy_copy_matches_reader_and_feedback_implementation():
     text = (REPO / "privacy.html").read_text(encoding="utf-8")
     readers = "\n".join((REPO / name).read_text(encoding="utf-8") for name in READERS)
     feedback = (REPO / "report.js").read_text(encoding="utf-8")
-    assert "localStorage.getItem(KEY)" in readers
-    assert "localStorage.setItem(KEY" in readers
+    assert "localStorage.getItem(key)" in readers
+    assert "localStorage.setItem(activeStorageKey" in readers
     assert 'storageKey:"study-auth"' in readers
     assert 'from("progress").upsert' in readers
     assert 'from("progress").select' in readers
