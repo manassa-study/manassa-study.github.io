@@ -46,6 +46,11 @@
 .part-b b{font-family:var(--f-display);font-size:17px}
 .part-b small{color:var(--muted);font-size:13px;line-height:1.6}
 .part-m{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+</style>{% endif %}{% if features.ref_symbols %}<style>
+abbr.rmz{display:inline-block;min-width:1.5em;padding:0 5px;margin-inline-end:2px;border-radius:6px;font-family:var(--f-ui);font-size:.78em;font-weight:700;line-height:1.55;text-align:center;text-decoration:none;cursor:help;vertical-align:1px;color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,transparent)}
+abbr.rmz.r-q{color:#8a5a00;background:rgba(240,201,107,.28)}
+:root[data-theme="dark"] abbr.rmz.r-q{color:#f0c96b}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) abbr.rmz.r-q{color:#f0c96b}}
 </style>{% endif %}
 
 <header class="topbar">

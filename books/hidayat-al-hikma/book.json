@@ -72,5 +72,5 @@
     "browser_theme_color": "#06323b"
   },
   "dedication": {"teacher": "عمر أحمد المدني", "taught": "هذا الكتاب"},
-  "features": {"dedication_card": true, "block_kinds": true, "book_parts": true}
+  "features": {"dedication_card": true, "block_kinds": true, "book_parts": true, "ref_symbols": true}
 }

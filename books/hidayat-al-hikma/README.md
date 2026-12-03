@@ -31,3 +31,6 @@
 - **Parts (`features.book_parts`):** each chapter carries `part` (and the first chapter of a part
   `part_sub` and `part_pages`). The home page shows one card per part, and the sidebar, progress
   panel and course plan show a heading where the part changes: 1) المقدمة المفيدة, 2) كتاب «هداية الحكمة».
+- **Reference رموز (`features.ref_symbols`):** `figs.py` ends by prefixing each «(ص N)» in a lesson
+  (not in the متن itself) with its source by page: «مق» المقدمة (ص ٤–٥٥), «ح» الحاشية (ص ٥٦–٨٩), «م» المتن (ص ٩٠+).
+  The page shows each رمز as a small chip with a tooltip; the key is in t1 and on the about page.
