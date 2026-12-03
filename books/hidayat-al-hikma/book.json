@@ -12,7 +12,7 @@
   "structure_summary": "مدخل وعشرة فصول وخاتمة · اثنان وعشرون درساً · ",
   "content": {
     "loader": "python",
-    "files": ["h1.py", "h2.py", "h3.py", "h4.py", "h5.py"],
+    "files": ["h1.py", "h2.py", "figs.py", "h3.py", "h4.py", "h5.py"],
     "symbols": {
       "meta": "META",
       "cards": "FC",

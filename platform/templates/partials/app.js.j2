@@ -220,6 +220,7 @@ function blockHTML(b,i,all){
   if(b.text)h+=`<p>${rich(b.text)}</p>`;
   if(b.ayah){const m=b.ayah.match(/^(﴿[^﴾]*﴾)\s*(.*)$/);h+=`<div class="ayah-box"><span class="ayah">${esc(m?m[1]:b.ayah)}</span>${m&&m[2]?`<span class="ref">${esc(m[2])}</span>`:""}</div>`;}
   if(b.list)h+=list(b.list);
+  if(b.fig)h+=`<figure class="kfig">${b.fig}</figure>`;
   if(b.table)h+=tableHTML(b.table,true);
   return h+`</div></details>`;
 }
