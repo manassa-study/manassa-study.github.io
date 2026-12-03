@@ -9,11 +9,12 @@
 - **Page numbering:** «ص» references follow the printed pages of this edition (ص ٤ to ١١٧). The
   clean متن is on ص ٩٠ - ٩٤. Points taken only from «ردّ فلسفه» cite it by name next to the
   nearest book page.
-- **Block kinds (`features.block_kinds`):** each lesson block has a `kind` so the page can tell the
-  book apart from the platform's own explanation: `matn` (نص المتن), `hashiya` (دراية الحكمة),
-  `muq` (المقدمة المفيدة), `sharh` (شرح وتوضيح written by the platform, not from the book) and
-  `radd` (الرد على الفلاسفة). Each kind has its own colour and tag, and a legend sits above
-  every lesson. The feature is off for every other book.
+- **Lesson layout (`features.block_kinds`):** each lesson shows the متن first (`matn`, teal),
+  then one organised explanation for the student built from the حاشية, the مقدمة and the
+  platform's own notes, with no separate sections for each, then «الرد على الفلاسفة» (`radd`,
+  purple). The source files still mark where each point came from (`hashiya`, `muq`, `sharh`);
+  the step at the end of `h2.py` merges them, orders the lesson and leaves out the detailed
+  objections of the محشّون, as Bilal asked. The feature is off for every other book.
 - **Content files:** `content/h1.py` (المدخل and ماهية الجسم), `h2.py` (عوارض الجسم and the
   closing lessons), `h3.py` (META, examples, tables, maps, capsules), `h4.py` (cards),
   `h5.py` (questions).

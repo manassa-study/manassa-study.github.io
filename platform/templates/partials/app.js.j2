@@ -210,20 +210,19 @@ function blockHTML(b,i){
   return h+`</div></details>`;
 }
 {% else -%}{% if features.block_kinds -%}
-const KINDS={matn:"نص المتن",hashiya:"من الحاشية",muq:"من المقدمة المفيدة",sharh:"شرح وتوضيح · من إعداد المنصة",radd:"الردّ على الفلاسفة"};
+const KINDS={matn:"نص المتن",sharh:"",radd:"الردّ على الفلاسفة"};
 function tableHTML(tb,inTopic=false){
   return `<section class="cmp${inTopic?" in-topic":""}">${inTopic?"":`<h3>${rich(tb.title||"")}</h3>`}<div style="overflow-x:auto"><table><thead><tr>${tb.headers.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${tb.rows.map(row=>`<tr>${row.map((c,i)=>`<td data-h="${esc(tb.headers[i])}">${rich(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>`;
 }
-function blockHTML(b,i){
-  const k=KINDS[b.kind]?b.kind:"";
-  let h=`<details class="blk${b.exam?" exam":""}${k?" k-"+k:""}" id="b${i}"${i===0||k==="matn"?" open":""}><summary><h3>${k?`<span class="ktag">${KINDS[k]}</span>`:""}${rich(b.cleanLabel)}${b.exam?` <span class="tag exam">موضع سؤال امتحاني</span>`:""}</h3></summary><div class="blk-b">`;
+function blockHTML(b,i,all){
+  const k=b.kind in KINDS?b.kind:"";const open=k==="matn"||(all&&i===all.findIndex(x=>x.kind!=="matn"));
+  let h=`<details class="blk${b.exam?" exam":""}${k?" k-"+k:""}" id="b${i}"${open?" open":""}><summary><h3>${KINDS[k]?`<span class="ktag">${KINDS[k]}</span>`:""}${rich(b.cleanLabel)}${b.exam?` <span class="tag exam">موضع سؤال امتحاني</span>`:""}</h3></summary><div class="blk-b">`;
   if(b.text)h+=`<p>${rich(b.text)}</p>`;
   if(b.ayah){const m=b.ayah.match(/^(﴿[^﴾]*﴾)\s*(.*)$/);h+=`<div class="ayah-box"><span class="ayah">${esc(m?m[1]:b.ayah)}</span>${m&&m[2]?`<span class="ref">${esc(m[2])}</span>`:""}</div>`;}
   if(b.list)h+=list(b.list);
   if(b.table)h+=tableHTML(b.table,true);
   return h+`</div></details>`;
 }
-const KIND_LEGEND=`<div class="klegend" aria-label="دليل ألوان الفقرات"><span class="k-matn">نص المتن</span><span class="k-hashiya">من الكتاب: الحاشية والمقدمة</span><span class="k-sharh">شرح وتوضيح (ليس من الكتاب)</span><span class="k-radd">الردّ على الفلاسفة</span></div>`;
 {% else -%}
 function blockHTML(b,i){
   let h=`<details class="blk${b.exam?" exam":""}" id="b${i}"${i===0?" open":""}><summary><h3>${rich(b.cleanLabel)}${b.exam?` <span class="tag exam">موضع سؤال امتحاني</span>`:""}</h3></summary><div class="blk-b">`;
@@ -273,7 +272,7 @@ function viewStudy(id){
        <div class="row">${t.blocks.length>1?`<button class="btn ghost" id="blkAll">افتح كل الفقرات</button>`:""}${t.fc.length||t.qs.length?`<a class="btn ghost" href="#study-${t.id}" id="jumpTest">انتقل إلى «اختبر نفسك» ↓</a>`:""}</div>
      </div>
    </header>
-   ${t.sum?`<details class="tsum"><summary><b>الخلاصة في ثلاثة أسطر</b><span>{{ book.labels.get("disclosure_label", "عرض") }}</span></summary><ol>${t.sum.map(x=>`<li>${rich(x)}</li>`).join("")}</ol></details>`:""}{% if features.block_kinds %}${KIND_LEGEND}{% endif %}<div class="reading">${t.blocks.map(blockHTML).join("")}</div>
+   ${t.sum?`<details class="tsum"><summary><b>الخلاصة في ثلاثة أسطر</b><span>{{ book.labels.get("disclosure_label", "عرض") }}</span></summary><ol>${t.sum.map(x=>`<li>${rich(x)}</li>`).join("")}</ol></details>`:""}<div class="reading">${t.blocks.map(blockHTML).join("")}</div>
    ${t.ex.length?`{% if features.fold_examples %}<details class="selftest exfold"><summary><h2 class="h2" style="font-size:17px">{% if "S2-3" in step2 %}${BOOK.labels.examples_in_lesson}{% else %}{{ book.labels.examples_in_lesson }}{% endif %}</h2><span class="tag">${toAr(t.ex.length)} شاهد</span><em>افتح ▾</em></summary><div class="ex-grid" style="padding:16px 18px">${t.ex.map(exCard).join("")}</div></details>{% else %}<section class="stack"><h2 class="h2">{% if "S2-3" in step2 %}${BOOK.labels.examples_in_lesson}{% else %}{{ book.labels.examples_in_lesson }}{% endif %}</h2><div class="ex-grid">${t.ex.map(exCard).join("")}</div></section>{% endif %}`:""}
    ${t.fc.length||t.qs.length?`<details class="selftest" id="selftest"><summary><h2 class="h2" style="font-size:17px">اختبر نفسك في هذا المطلب</h2><span class="tag">${[t.fc.length?toAr(t.fc.length)+" بطاقة":"",t.qs.length?toAr(t.qs.length)+" سؤال":""].filter(Boolean).join(" · ")}</span><em>افتح ▾</em></summary>
      <div>
