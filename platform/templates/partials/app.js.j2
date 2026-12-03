@@ -76,12 +76,14 @@ function renderNav(cur){
 function navHref(k){if(k==="study")return "study-"+(S.last||TOPICS[0].id);if(k==="review")return "review-"+(S.reviewTab||"cards");if(k==="maps")return "maps-"+(S.mapIdx||0);return k;}
 
 /* ---------- sidebar ---------- */
-function renderSide(curTopic){
+{% if features.book_parts %}const PARTS=[...new Set(CH.map(c=>c.part))];
+function partHead(c,cls){const i=CH.indexOf(c);return i===0||CH[i-1].part!==c.part?`<div class="${cls}"><span>${toAr(PARTS.indexOf(c.part)+1)}</span>${esc(c.part)}</div>`:"";}
+{% endif %}function renderSide(curTopic){
   const done=TOPICS.filter(t=>S.done[t.id]).length,pct=Math.round(done/TOPICS.length*100);
   $("#sideBody").innerHTML=`
   <div class="prog"><div class="ring" style="--p:${pct}"><span>${toAr(pct)}٪</span></div>
    <div><b>${toAr(done)} من ${toAr(TOPICS.length)} مطلباً</b><small>علّم المطلب «تمت دراسته» في آخر الصفحة ليُحسب هنا.</small></div></div>
-  <nav class="toc">${CH.map(c=>`<div class="toc-ch"><div class="toc-cht">${esc(c.title.split(":")[0])}</div><div class="toc-chs">${esc(c.title.split(":").slice(1).join(":").trim())} · ${esc(c.badge.replace(/.*\(|\)/g,""))}</div>
+  <nav class="toc">${CH.map(c=>`{% if features.book_parts %}${partHead(c,"toc-part")}{% endif %}<div class="toc-ch"><div class="toc-cht">${esc(c.title.split(":")[0])}</div><div class="toc-chs">${esc(c.title.split(":").slice(1).join(":").trim())} · ${esc(c.badge.replace(/.*\(|\)/g,""))}</div>
    ${c.sections.map(s=>`<div class="toc-sec">${esc(s.title)}</div>${s.topics.map(t=>`<a href="#study-${t.id}" class="${S.done[t.id]?"done":""}"${t.id===curTopic?' aria-current="true"':""}><span class="chk"></span><span>${esc(t.short)}<small>${esc(t.k)} · ${esc(t.pages)}</small></span></a>`).join("")}`).join("")}
   </div>`).join("")}</nav>`;
 }
@@ -141,7 +143,11 @@ function viewHome(){
     </section>
 
 
-  <section>
+{% if features.book_parts %}  <section>
+    <div class="sec-h"><span class="orn"></span><h2>تقسيم المقرر</h2><span class="orn"></span></div>
+    <div class="parts">${PARTS.map((p,i)=>{const chs=CH.filter(c=>c.part===p),ts=TOPICS.filter(t=>t.ch.part===p),d=ts.filter(t=>S.done[t.id]).length,f=ts.find(t=>!S.done[t.id])||ts[0];return `<a class="part-card p${i+1}" href="#study-${f.id}"><span class="part-n">${toAr(i+1)}</span><span class="part-b"><b>${esc(p)}</b><small>${esc(chs[0].part_sub||"")}</small><span class="part-m"><span class="pg">${toAr(ts.length)} مطلباً</span><span class="pg">${esc(chs[0].part_pages||"")}</span><span class="pg">أتممت ${toAr(d)}</span></span></span></a>`;}).join("")}</div>
+  </section>
+{% endif %}  <section>
     <div class="sec-h"><span class="orn"></span><h2>أقسام المنصة</h2><span class="orn"></span></div>
     <div class="tiles">${TILES.map(([h,ic,t,s,c])=>`<a class="tile ${c}" href="${h}"><span class="tile-i"><svg viewBox="0 0 24 24">${ICONS[ic]}</svg></span><b>${t}</b><span>${s}</span></a>`).join("")}</div>
   </section>
@@ -157,7 +163,7 @@ function viewHome(){
   <div class="dgrid">
     <section class="panel">
       <div class="panel-h"><span class="eyebrow">تقدّمك في الفصول</span></div>
-      ${CH.map((c,ci)=>{const ts=TOPICS.filter(t=>t.ch===c),d=ts.filter(t=>S.done[t.id]).length;return `
+      ${CH.map((c,ci)=>{const ts=TOPICS.filter(t=>t.ch===c),d=ts.filter(t=>S.done[t.id]).length;return `{% if features.book_parts %}${partHead(c,"part-h")}{% endif %}
         <div class="chp">
           <div class="chp-h"><span class="chp-n c${ci+1}">${toAr(ci+1)}</span><div style="min-width:0;flex:1"><b>${esc(c.title.split(":").slice(1).join(":").trim())}</b><small>${esc(c.badge.replace(/.*\(|\)/g,""))}</small></div><span class="chp-c">${toAr(d)}/${toAr(ts.length)}</span></div>
           <div class="segbar">${ts.map(t=>`<a href="#study-${t.id}" class="${S.done[t.id]?"on":""}" title="${esc(t.short)}"></a>`).join("")}</div>
@@ -190,7 +196,7 @@ function viewAbout(){
     <ol class="objs">${META.objectives.map(o=>`<li>${rich(o)}</li>`).join("")}</ol></section>
   <div class="note"><b style="font-family:var(--f-ui)">مصدر المحتوى: </b>${rich(META.originNote)}</div>
   <section class="stack"><div class="sec-h"><span class="orn"></span><h2>خطة المساق</h2><span class="orn"></span></div>
-    <div class="chgrid">${CH.map(c=>{const ts=TOPICS.filter(t=>t.ch===c);return `<article class="card chcard"><span class="tag acc" style="align-self:flex-start">${esc(c.badge)}</span>
+    <div class="chgrid">${CH.map(c=>{const ts=TOPICS.filter(t=>t.ch===c);return `{% if features.book_parts %}${partHead(c,"part-h wide")}{% endif %}<article class="card chcard"><span class="tag acc" style="align-self:flex-start">${esc(c.badge)}</span>
       <h3 class="h2" style="font-size:18px">${esc(c.title.split(":").slice(1).join(":").trim())}</h3><p class="lead" style="font-size:13.5px">${esc(c.subtitle)}</p>
       <ol>${ts.map(t=>`<li><a href="#study-${t.id}" class="${S.done[t.id]?"done":""}"><span>${esc(t.short)}</span><span class="pg">${esc(t.pages)}</span></a></li>`).join("")}</ol></article>`;}).join("")}</div></section>
   ${META.upcoming?`<section class="stack"><div class="sec-h"><span class="orn"></span><h2>مباحث قادمة مع الدفعات التالية</h2><span class="orn"></span></div><div class="note"><ol class="objs">${META.upcoming.map(o=>`<li>${esc(o)}</li>`).join("")}</ol></div></section>`:""}
@@ -209,6 +215,21 @@ function blockHTML(b,i){
   if(b.table)h+=tableHTML(b.table,true);
   return h+`</div></details>`;
 }
+{% else -%}{% if features.block_kinds -%}
+const KINDS={matn:"نص المتن",sharh:"",step:"",radd:"الردّ على الفلاسفة"};
+function tableHTML(tb,inTopic=false){
+  return `<section class="cmp${inTopic?" in-topic":""}">${inTopic?"":`<h3>${rich(tb.title||"")}</h3>`}<div style="overflow-x:auto"><table><thead><tr>${tb.headers.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${tb.rows.map(row=>`<tr>${row.map((c,i)=>`<td data-h="${esc(tb.headers[i])}">${rich(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>`;
+}
+function blockHTML(b,i,all){
+  const k=b.kind in KINDS?b.kind:"";const open=k==="matn"||k==="step"||!!b.fig||(all&&i===all.findIndex(x=>x.kind!=="matn"&&x.kind!=="step"));
+  let h=`<details class="blk${b.exam?" exam":""}${k?" k-"+k:""}" id="b${i}"${open?" open":""}><summary><h3>${KINDS[k]?`<span class="ktag">${KINDS[k]}</span>`:""}${rich(b.cleanLabel)}${b.exam?` <span class="tag exam">موضع سؤال امتحاني</span>`:""}</h3></summary><div class="blk-b">`;
+  if(b.text)h+=`<p>${rich(b.text)}</p>`;
+  if(b.ayah){const m=b.ayah.match(/^(﴿[^﴾]*﴾)\s*(.*)$/);h+=`<div class="ayah-box"><span class="ayah">${esc(m?m[1]:b.ayah)}</span>${m&&m[2]?`<span class="ref">${esc(m[2])}</span>`:""}</div>`;}
+  if(b.list)h+=list(b.list);
+  if(b.fig)h+=`<figure class="kfig">${b.fig}</figure>`;
+  if(b.table)h+=tableHTML(b.table,true);
+  return h+`</div></details>`;
+}
 {% else -%}
 function blockHTML(b,i){
   let h=`<details class="blk${b.exam?" exam":""}" id="b${i}"${i===0?" open":""}><summary><h3>${rich(b.cleanLabel)}${b.exam?` <span class="tag exam">موضع سؤال امتحاني</span>`:""}</h3></summary><div class="blk-b">`;
@@ -217,6 +238,7 @@ function blockHTML(b,i){
   if(b.list)h+=list(b.list);
   return h+`</div></details>`;
 }
+{% endif -%}
 {% endif -%}
 function questionBlock(q,i,prefix){
   return `<div class="qcard" data-q="${q.id}" data-prefix="${prefix}">

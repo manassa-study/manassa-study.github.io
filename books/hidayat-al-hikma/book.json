@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "slug": "hidayat-al-hikma",
+  "title": "هداية الحكمة",
+  "output": "mantiq/HidayatHikmaAQU.html",
+  "og_image": "mantiq/og-mantiq.jpg",
+  "description": "«هداية الحكمة» للأبهري، الفن الأول من الطبعيات، مع حاشية «دراية الحكمة» والمقدمة المفيدة: نص المتن، وشرح مبسّط مميَّز عن الكتاب، والرد على الفلاسفة في كل فصل، مع خرائط وجداول وبطاقات واختبارات، على منصة المذاكرة.",
+  "storage_key": "hidayat-hikma-v1",
+  "welcome_session_key": "hidayat-wel",
+  "brand_mark": "ح",
+  "page_range": "ص ٤ - ١١٧",
+  "structure_summary": "مدخل وعشرة فصول وخاتمة · اثنان وعشرون درساً · ",
+  "content": {
+    "loader": "python",
+    "files": ["h1.py", "h2.py", "steps.py", "figs.py", "h3.py", "h4.py", "h5.py"],
+    "symbols": {
+      "meta": "META",
+      "cards": "FC",
+      "questions": "QRAW",
+      "examples": "EX",
+      "tables": "TB",
+      "maps": "MM",
+      "capsules": "CAPS"
+    },
+    "chapters": [
+      {"symbol": "CH1", "quiz_name": "المدخل والمصطلحات"},
+      {"symbol": "CH2", "quiz_name": "ماهية الجسم"},
+      {"symbol": "CH3", "quiz_name": "عوارض الجسم"},
+      {"symbol": "CH4", "quiz_name": "الخاتمة: الأصول الجامعة"}
+    ],
+    "extras": []
+  },
+  "quiz": {"shuffle": "sequential", "seed": 1447},
+  "labels": {
+    "examples_title": "الأمثلة التوضيحية",
+    "examples_short": "الأمثلة",
+    "examples_count_noun": "مثالاً",
+    "examples_in_lesson": "أمثلة هذا الدرس",
+    "review_subtitle": "المصطلحات والأدلة والفروق والردود في مكان واحد"
+  },
+  "welcome": {
+    "aim": "فهم الطبعيات فهماً صحيحاً مع معرفة الرد على الفلاسفة",
+    "study_line": "قراءة الدروس بالترتيب: نص المتن، ثم الحاشية، ثم الشرح، ثم الرد، مع أسئلة"
+  },
+  "search": {
+    "placeholder": "ابحث: الهيولى، الجزء، البرهان السلمي، الحيز، الزمان...",
+    "suggestions": ["الجزء الذي لا يتجزأ", "الهيولى", "البرهان السلمي", "الصورة النوعية", "المكان", "الحيز الطبعي", "الزمان", "الترجيح بلا مرجح"]
+  },
+  "theme": {
+    "light": {
+      "accent": "#0b7285",
+      "accent_ink": "#ffffff",
+      "accent_soft": "#dcf1f4",
+      "hero_1": "#06323b",
+      "hero_2": "#0b7285",
+      "paper": "#f1f6f7",
+      "surface": "#ffffff",
+      "surface_2": "#e1edef",
+      "line": "#cadfe2"
+    },
+    "dark": {
+      "accent": "#6fd3e2",
+      "accent_ink": "#04262c",
+      "accent_soft": "#13343a",
+      "hero_1": "#041a1f",
+      "hero_2": "#0d4651",
+      "paper": "#0c1214",
+      "surface": "#141c1f",
+      "surface_2": "#1c272a",
+      "line": "#2d3d41"
+    },
+    "browser_theme_color": "#06323b"
+  },
+  "dedication": {"teacher": "عمر أحمد المدني", "taught": "هذا الكتاب"},
+  "features": {"dedication_card": true, "block_kinds": true, "book_parts": true}
+}
