@@ -27,3 +27,7 @@
   closing lessons), `steps.py` (متن pieces), `figs.py` (diagrams and placement), `h3.py` (META, examples, tables, maps, capsules), `h4.py` (cards),
   `h5.py` (questions).
 - **Reviewers:** Bilal approves ID changes and signs off content by approving the pull request.
+
+- **Parts (`features.book_parts`):** each chapter carries `part` (and the first chapter of a part
+  `part_sub` and `part_pages`). The home page shows one card per part, and the sidebar, progress
+  panel and course plan show a heading where the part changes: 1) المقدمة المفيدة, 2) كتاب «هداية الحكمة».

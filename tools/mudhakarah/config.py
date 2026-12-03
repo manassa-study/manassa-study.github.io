@@ -180,6 +180,7 @@ BOOK_FIELDS = {
         "author_institution": F("bool", required=False),
         "author_first_segment": F("bool", required=False),
         "block_kinds": F("bool", required=False),
+        "book_parts": F("bool", required=False),
         "step2": F("list", required=False, items=F("str", check=_step2_id)),
     }),
     "quran_check": F("dict", required=False, fields={
