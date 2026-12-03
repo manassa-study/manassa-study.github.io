@@ -15,11 +15,15 @@
   purple). The source files still mark where each point came from (`hashiya`, `muq`, `sharh`);
   the step at the end of `h2.py` merges them, orders the lesson and leaves out the detailed
   objections of the محشّون, as Bilal asked. The feature is off for every other book.
+- **متن in short pieces:** `content/steps.py` splits each chapter's متن (t9 to t20) where the book
+  itself pauses, and puts a short explanation (`step`) right after each piece. It replaces the long
+  متن blocks and drops the explanation blocks that became repeats. `figs.py` then places each
+  diagram and each الرد right after the piece it answers.
 - **Diagrams:** `content/figs.py` draws 12 inline SVG diagrams (الجزء، الهيولى، البرهان السلّمي،
   المكان، الحيز، الحركة، الآن، برهان التطبيق، السبب المنفصل، السلسلة). Each one only pictures a proof
   or example the book or «ردّ فلسفه» already gives, with its page under the drawing. Colours come
   from the page's variables, so they follow light and dark mode.
 - **Content files:** `content/h1.py` (المدخل and ماهية الجسم), `h2.py` (عوارض الجسم and the
-  closing lessons), `figs.py` (diagrams), `h3.py` (META, examples, tables, maps, capsules), `h4.py` (cards),
+  closing lessons), `steps.py` (متن pieces), `figs.py` (diagrams and placement), `h3.py` (META, examples, tables, maps, capsules), `h4.py` (cards),
   `h5.py` (questions).
 - **Reviewers:** Bilal approves ID changes and signs off content by approving the pull request.

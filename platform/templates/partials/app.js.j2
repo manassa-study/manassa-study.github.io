@@ -210,12 +210,12 @@ function blockHTML(b,i){
   return h+`</div></details>`;
 }
 {% else -%}{% if features.block_kinds -%}
-const KINDS={matn:"نص المتن",sharh:"",radd:"الردّ على الفلاسفة"};
+const KINDS={matn:"نص المتن",sharh:"",step:"",radd:"الردّ على الفلاسفة"};
 function tableHTML(tb,inTopic=false){
   return `<section class="cmp${inTopic?" in-topic":""}">${inTopic?"":`<h3>${rich(tb.title||"")}</h3>`}<div style="overflow-x:auto"><table><thead><tr>${tb.headers.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${tb.rows.map(row=>`<tr>${row.map((c,i)=>`<td data-h="${esc(tb.headers[i])}">${rich(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>`;
 }
 function blockHTML(b,i,all){
-  const k=b.kind in KINDS?b.kind:"";const open=k==="matn"||(all&&i===all.findIndex(x=>x.kind!=="matn"));
+  const k=b.kind in KINDS?b.kind:"";const open=k==="matn"||k==="step"||!!b.fig||(all&&i===all.findIndex(x=>x.kind!=="matn"&&x.kind!=="step"));
   let h=`<details class="blk${b.exam?" exam":""}${k?" k-"+k:""}" id="b${i}"${open?" open":""}><summary><h3>${KINDS[k]?`<span class="ktag">${KINDS[k]}</span>`:""}${rich(b.cleanLabel)}${b.exam?` <span class="tag exam">موضع سؤال امتحاني</span>`:""}</h3></summary><div class="blk-b">`;
   if(b.text)h+=`<p>${rich(b.text)}</p>`;
   if(b.ayah){const m=b.ayah.match(/^(﴿[^﴾]*﴾)\s*(.*)$/);h+=`<div class="ayah-box"><span class="ayah">${esc(m?m[1]:b.ayah)}</span>${m&&m[2]?`<span class="ref">${esc(m[2])}</span>`:""}</div>`;}
