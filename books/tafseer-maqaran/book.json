@@ -3,7 +3,7 @@
   "slug": "tafseer-maqaran",
   "title": "دراسة التفسير المقارن",
   "output": "Tafseer/TafseerMaqaranAQU.html",
-  "og_image": "og-image.jpg",
+  "og_image": "Tafseer/og-maqaran.jpg",
   "description": "كتاب التفسير المقارن: دراسة مقارنة للمناهج والأقوال التفسيرية.",
   "storage_key": "tafsir-muqaran-v1",
   "welcome_session_key": "tafsir-wel",
