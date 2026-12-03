@@ -49,12 +49,14 @@ def block_outside(context, blocked):
     context.route("**/*", handler)
 
 
-def seed_script(state=None, welcome_seen=True, storage_key=STORAGE_KEY, welcome_key=WELCOME_KEY):
+def seed_script(state=None, welcome_seen=True, storage_key=STORAGE_KEY, welcome_key=WELCOME_KEY, theme_intro_seen=True):
     """Runs before the page's own scripts on every load: a registered student who has
-    seen the welcome popup, optionally with saved progress (only if none is stored yet)."""
+    seen the welcome popup (and the one-time dark-theme note), optionally with saved
+    progress (only if none is stored yet)."""
     import json
     state = dict(state or {}, registered=True) if state is not None else {"registered": True}
     return (f"(function(){{try{{if(!localStorage.getItem({json.dumps(storage_key)}))"
             f"localStorage.setItem({json.dumps(storage_key)},{json.dumps(json.dumps(state, ensure_ascii=False))});"
             + (f"sessionStorage.setItem({json.dumps(welcome_key)},'1');" if welcome_seen else "")
+            + ("localStorage.setItem('mudhakarah-theme-intro','1');" if theme_intro_seen else "")
             + "}catch(e){}})();")

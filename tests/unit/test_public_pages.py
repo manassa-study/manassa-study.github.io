@@ -110,7 +110,7 @@ def test_public_page_styles_handle_mobile_focus_and_reduced_motion():
     assert "@media(max-width:680px)" in css
     assert "@media(prefers-reduced-motion:reduce)" in css
     assert ":focus-visible" in css
-    assert "@media(prefers-color-scheme:dark)" in css
+    assert ':root[data-theme="dark"]' in css
 
 
 def test_student_portal_is_linked_and_reads_existing_progress_only():
