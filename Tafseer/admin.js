@@ -71,8 +71,8 @@ function render(data){rows=Array.isArray(data)?data.map(function(row){return Obj
 function load(session){
  var ticket=++generation,account=session&&session.user;
  clean();
- if(!account){auth.hidden=false;showStatus("سجّل الدخول بحساب المدير لعرض لوحة المتابعة.",false);currentAccount.textContent="";return}
- auth.hidden=false;currentAccount.textContent=account.email||"حساب مسجّل";showStatus("جارٍ التحقق من صلاحية المدير وتحميل الملخص…",false);
+ if(!account){auth.hidden=false;signin.hidden=false;signout.hidden=true;$("refresh").hidden=true;showStatus("سجّل الدخول بحساب المدير لعرض لوحة المتابعة.",false);currentAccount.textContent="";return}
+ auth.hidden=false;signin.hidden=true;signout.hidden=false;$("refresh").hidden=false;currentAccount.textContent=account.email||"حساب مسجّل";showStatus("جارٍ التحقق من صلاحية المدير وتحميل الملخص…",false);
  client.rpc("admin_student_overview").then(function(result){
   if(ticket!==generation)return;
   if(result.error){if(result.error.code==="42501"){showStatus("هذا الحساب غير مخوّل لعرض بيانات الطلاب.",true)}else{showStatus("تعذّر تحميل لوحة المتابعة. حاول مرة أخرى بعد قليل.",true)}return}
