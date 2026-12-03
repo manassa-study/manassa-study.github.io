@@ -30,7 +30,7 @@
     <div>
       <p class="eyebrow">مساحة خاصة بالإدارة</p>
       <h1>لوحة متابعة الطلاب</h1>
-      <p class="hero-copy">ملخص الحسابات المسجلة والتقدم المحفوظ في الكتب المنشورة. لا تعرض هذه اللوحة درجات رسمية، ويظهر النشاط فقط بعد تسجيله من جلسة موثقة.</p>
+      <p class="hero-copy">ملخص الحسابات والتقدم وزيارات الكتب المسجلة. تُحسب الزيارة مرة لكل كتاب خلال نافذة ٣٠ دقيقة، ويبدأ عدّ الزيارات بعد إطلاق التحديث؛ ولا تمثل الزيارات قياساً للوقت أو التفاعل.</p>
     </div>
     <button id="refresh" class="button" type="button" hidden>تحديث البيانات</button>
   </header>
@@ -66,7 +66,7 @@
       </div>
       <div class="table-wrap">
         <table>
-          <thead><tr><th scope="col">الطالب</th><th scope="col">البريد</th><th scope="col">تاريخ التسجيل</th><th scope="col">آخر نشاط مسجل</th><th scope="col">مطالب مكتملة</th><th scope="col">بطاقات متقنة</th><th scope="col">محاولات اختبار</th><th scope="col">التفاصيل</th></tr></thead>
+          <thead><tr><th scope="col">الطالب</th><th scope="col">البريد</th><th scope="col">تاريخ التسجيل</th><th scope="col">آخر نشاط مسجل</th><th scope="col">مطالب مكتملة</th><th scope="col">بطاقات متقنة</th><th scope="col">محاولات اختبار</th><th scope="col">زيارات الكتب</th><th scope="col">التفاصيل</th></tr></thead>
           <tbody id="student-rows"></tbody>
         </table>
       </div>
@@ -78,7 +78,7 @@
     </section>
   </section>
 
-  <p class="footnote">تعرض اللوحة بيانات تعريفية محدودة وملخصات تقدم فقط. تاريخ النشاط الجديد يبدأ عند تسجيله بعد تحديث النظام؛ القيم القديمة غير الموثوقة لا تُعاد تسميتها كنشاط موثوق.</p>
+  <p class="footnote">تعرض اللوحة بيانات تعريفية محدودة ومجاميع تقدم وزيارات الكتب للحسابات المسجلة. يبدأ عدّ الزيارات بعد إطلاق التحديث، ولا تُستنتج زيارات قديمة من سجلات التقدم. لا تمثل الزيارة مدة الدراسة أو التفاعل.</p>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" defer></script>
 <script src="/Tafseer/admin.js" defer></script>
