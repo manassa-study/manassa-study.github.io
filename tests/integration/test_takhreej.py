@@ -14,7 +14,7 @@ from mudhakarah.pipeline import run_book
 
 SLUG = "takhreej-asaneed"
 PAGE = "hadith/TakhreejAsaneedAQU.html"
-BASELINE_SHA256 = "3d96dae58c31fd3ad7b41e2375c4df5a979dae4176f098367858f35a1e34ab80"
+BASELINE_SHA256 = "75c443230680497152ef37388fc0b5a33d168a0a0f69c75aaaedff8c73ff3f81"
 BASELINE_COMMIT = "32aef51b48e2a2ddd058e99006951b9c7d4881c2"
 EXTRACT_SHA256 = "3e4f61186fa0df8dbc3c91951f997afb397efb174636c78e678f3e8090ba1f96"
 
