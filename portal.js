@@ -89,7 +89,7 @@ function sessionKey(session){
  return session.user.id+"|"+session.access_token+"|"+(session.refresh_token||"");
 }
 function loadProgress(user,key,generation){
- if(!user||!client||typeof client.rpc!=="function")return;
+ if(!user||!client)return;
  var request={key:key,generation:generation};
  activeRequest=request;currentUser=user;dashboard.hidden=true;signedOut.hidden=true;signedIn.hidden=false;
  $("account-email").textContent=user.email||"";
@@ -108,7 +108,7 @@ function loadProgress(user,key,generation){
 }
 function updateAdminLink(user,key,generation){
  var link=$("admin-link");if(!link)return;link.hidden=true;
- if(!user||!client)return;
+ if(!user||!client||typeof client.rpc!=="function")return;
  window.setTimeout(function(){
   if(currentSessionKey!==key||sessionGeneration!==generation||!currentUser||currentUser.id!==user.id)return;
   client.rpc("is_platform_admin").then(function(result){
