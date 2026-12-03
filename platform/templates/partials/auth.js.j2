@@ -168,6 +168,7 @@
     origSave();
     if(user){clearTimeout(pushT);var accountId=user.id,generation=authGeneration;pushT=setTimeout(function(){push(accountId,generation)},1500)}
   };
+  document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"&&pushT)push()});
   function switchAccount(nextUser){
     clearTimeout(pushT);pushT=null;
     if(user)origSave();
