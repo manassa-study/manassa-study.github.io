@@ -4,6 +4,63 @@
 ALTER TABLE public.profiles
   ADD COLUMN IF NOT EXISTS last_activity_at timestamptz;
 
+ALTER TABLE public.admins
+  ADD COLUMN IF NOT EXISTS user_id uuid REFERENCES auth.users(id) ON DELETE CASCADE;
+
+-- Bind existing administrator emails to stable auth user IDs. If duplicate
+-- email spellings point to one account, bind only one row; the confirmed-email
+-- fallback below keeps the remaining legacy row working without public access.
+WITH matches AS (
+  SELECT a.ctid, u.id,
+         pg_catalog.row_number() OVER (PARTITION BY u.id ORDER BY a.email) AS rn
+    FROM public.admins AS a
+    JOIN auth.users AS u
+      ON pg_catalog.lower(u.email) = pg_catalog.lower(a.email)
+     AND u.email_confirmed_at IS NOT NULL
+)
+UPDATE public.admins AS a
+   SET user_id = m.id
+  FROM matches AS m
+ WHERE a.ctid = m.ctid AND m.rn = 1 AND a.user_id IS NULL;
+
+CREATE UNIQUE INDEX IF NOT EXISTS admins_user_id_unique
+  ON public.admins(user_id) WHERE user_id IS NOT NULL;
+
+CREATE OR REPLACE FUNCTION private.is_admin()
+RETURNS boolean
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = pg_catalog, public
+AS $function$
+  SELECT auth.uid() IS NOT NULL AND EXISTS (
+    SELECT 1
+      FROM public.admins AS a
+     WHERE a.user_id = auth.uid()
+        OR (
+          a.user_id IS NULL
+          AND pg_catalog.lower(a.email) = pg_catalog.lower(auth.jwt() ->> 'email')
+          AND EXISTS (
+            SELECT 1 FROM auth.users AS u
+             WHERE u.id = auth.uid()
+               AND u.email_confirmed_at IS NOT NULL
+               AND pg_catalog.lower(u.email) = pg_catalog.lower(a.email)
+          )
+        )
+  );
+$function$;
+
+-- Keep the legacy public helper aligned with the private authorization source.
+CREATE OR REPLACE FUNCTION public.is_admin()
+RETURNS boolean
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = pg_catalog, public
+AS $function$
+  SELECT private.is_admin();
+$function$;
+
 ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.progress ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.admins ENABLE ROW LEVEL SECURITY;
