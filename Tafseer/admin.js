@@ -3,13 +3,13 @@
 var SB_URL="https://bkqyroqdhkfofoevicjg.supabase.co";
 var SB_KEY="sb_publishable_mmRkRsFroni2dgiF8eTXtQ__WGqONmH";
 var COURSES=[
- {key:"madkhal-fiqh-v1",title:"المدخل إلى الفقه الإسلامي"},
- {key:"munazara-rashidiya-v1",title:"المناظرة الرشيدية"},
- {key:"tafsir-muqaran-v1",title:"دراسة التفسير المقارن"},
- {key:"takhreej-asaneed-v1",title:"التخريج ودراسة الأسانيد"},
- {key:"tareekh-tafseer-v1",title:"دراسة تاريخ التفسير"},
- {key:"tajweed-3-v1",title:"التلاوة والحفظ والتجويد ٣"},
- {key:"hidayat-hikma-v1",title:"هداية الحكمة"}
+ {key:"madkhal-fiqh-v1",title:"المدخل إلى الفقه الإسلامي",topic_total:31,card_total:186},
+ {key:"munazara-rashidiya-v1",title:"المناظرة الرشيدية",topic_total:27,card_total:169},
+ {key:"tafsir-muqaran-v1",title:"دراسة التفسير المقارن",topic_total:22,card_total:26},
+ {key:"takhreej-asaneed-v1",title:"التخريج ودراسة الأسانيد",topic_total:29,card_total:163},
+ {key:"tareekh-tafseer-v1",title:"دراسة تاريخ التفسير",topic_total:43,card_total:179},
+ {key:"tajweed-3-v1",title:"التلاوة والحفظ والتجويد ٣",topic_total:22,card_total:118},
+ {key:"hidayat-hikma-v1",title:"هداية الحكمة",topic_total:22,card_total:163}
 ];
 var $=function(id){return document.getElementById(id)};
 var status=$("admin-status"),auth=$("admin-auth"),dashboard=$("admin-dashboard");
@@ -28,15 +28,15 @@ function userName(row){return String(row.name||"").trim()||"طالب بلا اس
 function courseData(row,key){return object(object(row.courses)[key])}
 function numeric(value){var n=Number(value);return Number.isFinite(n)&&n>0?Math.floor(n):0}
 function metricCard(value,label){var box=document.createElement("div");box.className="kpi";var n=document.createElement("strong");n.textContent=number(value);var l=document.createElement("span");l.textContent=label;box.append(n,l);return box}
-function courseCard(course,totals){var box=document.createElement("article");box.className="course-card";var h=document.createElement("h3");h.textContent=course.title;box.appendChild(h);var stats=document.createElement("div");stats.className="course-stats";[["completed","مطالب مكتملة"],["mastered","بطاقات متقنة"],["quiz_attempts","محاولات"]].forEach(function(pair){var item=document.createElement("div");item.className="course-stat";var n=document.createElement("strong");n.textContent=number(totals[pair[0]]);var l=document.createElement("span");l.textContent=pair[1];item.append(n,l);stats.appendChild(item)});box.appendChild(stats);return box}
-function totalsFor(row){var total={completed:0,mastered:0,quiz_attempts:0};COURSES.forEach(function(course){var item=courseData(row,course.key);Object.keys(total).forEach(function(key){total[key]+=numeric(item[key])})});return total}
+function courseCard(course,totals){var box=document.createElement("article");box.className="course-card";var h=document.createElement("h3");h.textContent=course.title;box.appendChild(h);var stats=document.createElement("div");stats.className="course-stats";[["visits","زيارة مسجلة"],["completed","مطالب مكتملة"],["mastered","بطاقات متقنة"],["quiz_attempts","محاولات"]].forEach(function(pair){var item=document.createElement("div");item.className="course-stat";var n=document.createElement("strong");n.textContent=number(totals[pair[0]]);var l=document.createElement("span");l.textContent=pair[1];item.append(n,l);stats.appendChild(item)});box.appendChild(stats);return box}
+function totalsFor(row){var total={visits:0,completed:0,mastered:0,quiz_attempts:0};COURSES.forEach(function(course){var item=courseData(row,course.key);Object.keys(total).forEach(function(key){total[key]+=numeric(item[key])})});return total}
 function renderSummary(){
  var root=$("admin-kpis");root.textContent="";
  var now=Date.now(),day=86400000,activeDay=0,activeWeek=0,joinedWeek=0;
  rows.forEach(function(row){var activity=row.last_activity_at?new Date(row.last_activity_at).getTime():NaN,joined=row.registered_at?new Date(row.registered_at).getTime():NaN;if(Number.isFinite(activity)&&activity>=now-day&&activity<=now+60000)activeDay++;if(Number.isFinite(activity)&&activity>=now-7*day&&activity<=now+60000)activeWeek++;if(Number.isFinite(joined)&&joined>=now-7*day&&joined<=now+60000)joinedWeek++});
- [[rows.length,"حساباً مسجلاً"],[activeDay,"نشط خلال آخر ٢٤ ساعة"],[activeWeek,"نشط خلال آخر ٧ أيام"],[joinedWeek,"حساباً جديداً هذا الأسبوع"]].forEach(function(x){root.appendChild(metricCard(x[0],x[1]))});
+ var allVisits=rows.reduce(function(sum,row){return sum+totalsFor(row).visits},0);[[rows.length,"حساباً مسجلاً"],[allVisits,"زيارة مقرر مسجلة"],[activeDay,"نشط خلال آخر ٢٤ ساعة"],[activeWeek,"نشط خلال آخر ٧ أيام"],[joinedWeek,"حساباً جديداً هذا الأسبوع"]].forEach(function(x){root.appendChild(metricCard(x[0],x[1]))});
  var coursesRoot=$("course-summary");coursesRoot.textContent="";
- COURSES.forEach(function(course){var t={completed:0,mastered:0,quiz_attempts:0};rows.forEach(function(row){var d=courseData(row,course.key);Object.keys(t).forEach(function(k){t[k]+=numeric(d[k])})});coursesRoot.appendChild(courseCard(course,t))});
+ COURSES.forEach(function(course){var t={visits:0,completed:0,mastered:0,quiz_attempts:0};rows.forEach(function(row){var d=courseData(row,course.key);Object.keys(t).forEach(function(k){t[k]+=numeric(d[k])})});coursesRoot.appendChild(courseCard(course,t))});
 }
 function filteredRows(){
  var q=search.value.trim().toLocaleLowerCase(),filtered=rows.filter(function(row){return !q||(userName(row)+" "+(row.email||"")).toLocaleLowerCase().includes(q)});
@@ -51,20 +51,34 @@ function renderTable(){
   var email=document.createElement("td");email.className="email";email.textContent=row.email||"—";tr.appendChild(email);
   var joined=document.createElement("td");joined.className="numeric";joined.textContent=date(row.registered_at,false);tr.appendChild(joined);
   var activity=document.createElement("td");activity.className="activity";if(row.last_activity_at){var dot=document.createElement("span");dot.className="activity-dot";dot.setAttribute("aria-hidden","true");activity.appendChild(dot)}activity.appendChild(document.createTextNode(elapsed(row.last_activity_at)));tr.appendChild(activity);
-  var t=totalsFor(row);["completed","mastered","quiz_attempts"].forEach(function(k){var cell=document.createElement("td");cell.className="numeric";cell.textContent=number(t[k]);tr.appendChild(cell)});
+  var t=totalsFor(row);["completed","mastered","quiz_attempts","visits"].forEach(function(k){var cell=document.createElement("td");cell.className="numeric";cell.textContent=number(t[k]);tr.appendChild(cell)});
   var action=document.createElement("td"),button=document.createElement("button");button.type="button";button.className="details-button";button.textContent="عرض التفاصيل";button.addEventListener("click",function(){showDetails(row)});action.appendChild(button);tr.appendChild(action);tbody.appendChild(tr)
  });
- if(!filtered.length){var tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=8;td.className="empty";td.textContent=rows.length?"لا توجد نتائج مطابقة.":"لا توجد حسابات مسجلة.";tr.appendChild(td);tbody.appendChild(tr)}
+ if(!filtered.length){var tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=9;td.className="empty";td.textContent=rows.length?"لا توجد نتائج مطابقة.":"لا توجد حسابات مسجلة.";tr.appendChild(td);tbody.appendChild(tr)}
  pageLabel.textContent=number(filtered.length?start+1:0)+"–"+number(Math.min(start+pageSize,filtered.length))+" من "+number(filtered.length);
  prev.disabled=page<=0;next.disabled=page>=pages-1;
  if(selected&&!filtered.some(function(row){return row.user_id===selected.user_id})){selected=null;details.hidden=true}
 }
+function metricLine(label,value){var p=document.createElement("p");p.textContent=label+": "+value;return p}
+function percent(value,total){return total>0?Math.min(100,Math.round(value/total*100)):0}
 function showDetails(row){
  selected=row;details.hidden=false;detailBody.textContent="";
  var head=document.createElement("div");head.className="detail-head";var left=document.createElement("div"),title=document.createElement("h2");title.textContent=userName(row);left.appendChild(title);var email=document.createElement("div");email.className="detail-meta";email.dir="ltr";email.style.textAlign="right";email.textContent=row.email||"لا يوجد بريد محفوظ";left.appendChild(email);head.appendChild(left);
  var close=document.createElement("button");close.type="button";close.className="button";close.textContent="إغلاق";close.addEventListener("click",function(){selected=null;details.hidden=true});head.appendChild(close);detailBody.appendChild(head);
  var meta=document.createElement("p");meta.className="detail-meta";meta.textContent="تاريخ التسجيل: "+date(row.registered_at,true)+" · آخر نشاط مسجّل: "+(row.last_activity_at?date(row.last_activity_at,true):"لم يُسجّل بعد");detailBody.appendChild(meta);
- var grid=document.createElement("div");grid.className="detail-courses";COURSES.forEach(function(course){var data=courseData(row,course.key),card=document.createElement("article");card.className="detail-course";var h=document.createElement("h3");h.textContent=course.title;card.appendChild(h);[["completed","مطالب مكتملة"],["mastered","بطاقات متقنة"],["quiz_attempts","محاولات اختبار"]].forEach(function(pair){var p=document.createElement("p");p.textContent=pair[1]+": "+number(data[pair[0]]);card.appendChild(p)});grid.appendChild(card)});detailBody.appendChild(grid);
+ var grid=document.createElement("div");grid.className="detail-courses";COURSES.forEach(function(course){
+  var data=courseData(row,course.key),card=document.createElement("article");card.className="detail-course";var h=document.createElement("h3");h.textContent=course.title;card.appendChild(h);
+  var done=numeric(data.completed),doneTotal=numeric(course.topic_total),mastered=numeric(data.mastered),masteredTotal=numeric(course.card_total);
+  card.appendChild(metricLine("المطالب المكتملة",number(done)+" / "+number(doneTotal)+" ("+number(percent(done,doneTotal))+"٪)"));
+  var doneBar=document.createElement("progress");doneBar.max=100;doneBar.value=percent(done,doneTotal);doneBar.setAttribute("aria-label","نسبة إكمال مطالب "+course.title);card.appendChild(doneBar);
+  card.appendChild(metricLine("البطاقات المتقنة",number(mastered)+" / "+number(masteredTotal)+" ("+number(percent(mastered,masteredTotal))+"٪)"));
+  var masteryBar=document.createElement("progress");masteryBar.max=100;masteryBar.value=percent(mastered,masteredTotal);masteryBar.setAttribute("aria-label","نسبة إتقان بطاقات "+course.title);card.appendChild(masteryBar);
+  card.appendChild(metricLine("محاولات الاختبار المحفوظة",number(data.quiz_attempts)));
+  card.appendChild(metricLine("زيارات المقرر المسجلة",number(data.visit_count)));
+  card.appendChild(metricLine("آخر زيارة",data.last_visited_at?date(data.last_visited_at,true):"لا توجد زيارة مسجلة بعد"));
+  card.appendChild(metricLine("آخر حفظ للتقدم",data.updated_at?date(data.updated_at,true):"لا يوجد تقدم محفوظ بعد"));
+  grid.appendChild(card)
+ });detailBody.appendChild(grid);
  details.scrollIntoView({behavior:"smooth",block:"start"})
 }
 function render(data){rows=Array.isArray(data)?data.map(function(row){return Object.assign({},row,{courses:object(row.courses)})}):[];dashboard.hidden=false;renderSummary();renderTable();showStatus("",false)}
@@ -73,7 +87,7 @@ function load(session){
  clean();
  if(!account){auth.hidden=false;signin.hidden=false;signout.hidden=true;$("refresh").hidden=true;showStatus("سجّل الدخول بحساب المدير لعرض لوحة المتابعة.",false);currentAccount.textContent="";return}
  auth.hidden=false;signin.hidden=true;signout.hidden=false;$("refresh").hidden=false;currentAccount.textContent=account.email||"حساب مسجّل";showStatus("جارٍ التحقق من صلاحية المدير وتحميل الملخص…",false);
- client.rpc("admin_student_overview").then(function(result){
+ client.rpc("admin_student_overview_with_visits").then(function(result){
   if(ticket!==generation)return;
   if(result.error){if(result.error.code==="42501"){showStatus("هذا الحساب غير مخوّل لعرض بيانات الطلاب.",true)}else{showStatus("تعذّر تحميل لوحة المتابعة. حاول مرة أخرى بعد قليل.",true)}return}
   render(result.data||[])
