@@ -89,7 +89,7 @@ function sessionKey(session){
  return session.user.id+"|"+session.access_token+"|"+(session.refresh_token||"");
 }
 function loadProgress(user,key,generation){
- if(!user||!client)return;
+ if(!user||!client||typeof client.rpc!=="function")return;
  var request={key:key,generation:generation};
  activeRequest=request;currentUser=user;dashboard.hidden=true;signedOut.hidden=true;signedIn.hidden=false;
  $("account-email").textContent=user.email||"";
