@@ -22,8 +22,10 @@ function rich(s){
   h=h.replace(/«([^»]*)»/g,(m)=>`<span class="cite">${m}</span>`);
   h=h.replace(/\[([^\]\[]{2,40}?):\s?([٠-٩][٠-٩\s\-–،,]*)\]/g,(m)=>`<span class="ref">${m}</span>`);
   h=h.replace(/\(?\bص\s?[٠-٩]+(?:\s?[-–]\s?[٠-٩]+)?\)?/g,m=>`<span class="pg">${m.replace(/[()]/g,"")}</span>`);
-  return h;
-}
+{% if features.ref_symbols %}  h=h.replace(/([(،]\s?)(مق|ح|م) (?=ص\s?[٠-٩])/g,(m,a,r)=>`${a}<abbr class="rmz r-${r==="مق"?"q":r==="ح"?"h":"m"}" title="${RMZ[r]}">${r}</abbr> `);
+{% endif %}  return h;
+}{% if features.ref_symbols %}
+const RMZ={"م":"المتن","ح":"الحاشية","مق":"المقدمة"};{% endif %}
 // split "١. Label: rest" into number + bold label
 function richItem(s){
   let n="",rest=s;

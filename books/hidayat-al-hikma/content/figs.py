@@ -226,3 +226,37 @@ for _ch in (CH1, CH2, CH3, CH4):
                 _move(_t, _lab, _anc)
             for _b in _t["blocks"]:
                 _b.pop("moved", None)
+
+# ── رموز المصادر في الإحالات (بطلب المشرف): «مق» المقدمة المفيدة (ص ٤ - ٥٥)، «ح» الحاشية «دراية الحكمة»
+# (ص ٥٦ - ٨٩)، «م» المتن المجرد في آخر الطبعة (ص ٩٠ فما بعد). نص المتن نفسه لا يحتاج إلى رمز.
+import re as _re
+_AD = "٠١٢٣٤٥٦٧٨٩"
+def _num(s):
+    return int("".join(str(_AD.index(c)) for c in s if c in _AD) or 0)
+def _src(item):
+    m = _re.search("[٠-٩]+", item)
+    n = _num(m.group(0)) if m else 0
+    return "مق" if n <= 55 else ("ح" if n <= 89 else "م")
+def _ref(m):
+    items = [x.strip() for x in m.group(1).split("،")]
+    if not all(_re.fullmatch(r"[٠-٩]+(?:\s?[-–]\s?[٠-٩]+)?", x) for x in items):
+        return m.group(0)
+    out, cur = [], None
+    for x in items:
+        s = _src(x)
+        out.append((s + " ص " + x) if s != cur else x)
+        cur = s
+    return "(" + "، ".join(out) + ")"
+def _rmz(s):
+    return _re.sub(r"\(ص ([^()]*)\)", _ref, s) if isinstance(s, str) else s
+for _ch in (CH1, CH2, CH3, CH4):
+    for _s in _ch["sections"]:
+        for _t in _s["topics"]:
+            _t["sum"] = [_rmz(x) for x in _t["sum"]]
+            for _b in _t["blocks"]:
+                if _b.get("kind") == "matn":
+                    continue
+                if "text" in _b: _b["text"] = _rmz(_b["text"])
+                if "list" in _b: _b["list"] = [_rmz(x) for x in _b["list"]]
+                if "table" in _b:
+                    _b["table"]["rows"] = [[_rmz(c) for c in r] for r in _b["table"]["rows"]]
