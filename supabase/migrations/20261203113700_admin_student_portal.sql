@@ -73,7 +73,7 @@ REVOKE INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER
   ON TABLE public.profiles FROM authenticated;
 GRANT SELECT ON TABLE public.profiles TO authenticated;
 GRANT INSERT (id, email, name) ON TABLE public.profiles TO authenticated;
-GRANT UPDATE (email, name) ON TABLE public.profiles TO authenticated;
+GRANT UPDATE (id, email, name) ON TABLE public.profiles TO authenticated;
 
 REVOKE DELETE, TRUNCATE, REFERENCES, TRIGGER
   ON TABLE public.progress FROM authenticated;
