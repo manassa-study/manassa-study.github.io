@@ -91,7 +91,8 @@ def test_privacy_copy_matches_reader_and_feedback_implementation():
     assert 'g("accReset").onclick' in auth
     assert 'from("progress").upsert' in auth
     assert 'from("profiles").upsert' in auth
-    assert "last_seen:new Date().toISOString()" in auth
+    assert 'sb.rpc("touch_profile_activity")' in auth
+    assert "last_seen:new Date().toISOString()" not in auth
     assert "document.cookie" not in readers
     assert "لم يظهر في الشيفرة المباشرة استدعاء لكتابة ملفات تعريف ارتباط" in text
 
