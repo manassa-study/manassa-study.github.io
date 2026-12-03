@@ -118,16 +118,18 @@
   function status(m){syncMsg=m;setAcc()}
   function isCurrentAccount(id,generation){return !!user&&user.id===id&&authGeneration===generation}
   function push(expectedUserId,expectedGeneration){
-    if(!sb||!user)return Promise.resolve();
+    if(!sb||!user)return Promise.resolve(false);
     var accountId=expectedUserId||user.id,generation=expectedGeneration==null?authGeneration:expectedGeneration;
-    if(!isCurrentAccount(accountId,generation))return Promise.resolve();
+    if(!isCurrentAccount(accountId,generation))return Promise.resolve(false);
     clearTimeout(pushT);pushT=null;
     var snapshot=JSON.parse(JSON.stringify(S));
     return sb.from("progress").upsert({user_id:accountId,course:KEY,state:snapshot,updated_at:new Date().toISOString()}).then(function(r){
-      if(!isCurrentAccount(accountId,generation))return;
-      status(r.error?"تعذّر حفظ التقدّم في حسابك الآن، وهو محفوظ على هذا الجهاز.":"حُفظ تقدّمك في حسابك ✓");
+      if(!isCurrentAccount(accountId,generation))return false;
+      if(r.error){status("تعذّر حفظ التقدّم في حسابك الآن، وهو محفوظ على هذا الجهاز.");return false}
+      status("حُفظ تقدّمك في حسابك ✓");return true;
     }).catch(function(){
       if(isCurrentAccount(accountId,generation))status("تعذّر حفظ التقدّم في حسابك الآن، وهو محفوظ على هذا الجهاز.");
+      return false;
     });
   }
   function pull(sessionUser,expectedGeneration){
@@ -146,7 +148,11 @@
         if(profileResult.error){status("تم تحميل تقدمك، لكن تعذّر تحديث ملف الحساب. سيُعاد المحاولة عند المزامنة التالية.");return}
         return sb.rpc("touch_profile_activity").then(function(activityResult){
           if(!isCurrentAccount(account.id,generation))return;
-          if(activityResult.error){status("تمت مزامنة تقدمك، لكن لم يُسجّل وقت النشاط الآن.");return}
+          if(activityResult.error){
+            return push(account.id,generation).then(function(saved){
+              if(saved&&isCurrentAccount(account.id,generation))status("حُفظ تقدمك، لكن لم يُسجّل وقت النشاط الآن.");
+            });
+          }
           return push(account.id,generation);
         });
       }).catch(function(){
