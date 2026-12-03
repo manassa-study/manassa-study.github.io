@@ -106,6 +106,17 @@ function loadProgress(user,key,generation){
    activeRequest=null;message("تعذّر تحميل التقدم الآن. حاول مرة أخرى بعد قليل.",true);
  });
 }
+function updateAdminLink(user,key,generation){
+ var link=$("admin-link");if(!link)return;link.hidden=true;
+ if(!user||!client)return;
+ window.setTimeout(function(){
+  if(currentSessionKey!==key||sessionGeneration!==generation||!currentUser||currentUser.id!==user.id)return;
+  client.rpc("is_platform_admin").then(function(result){
+   if(currentSessionKey!==key||sessionGeneration!==generation||!currentUser||currentUser.id!==user.id)return;
+   link.hidden=!!result.error||result.data!==true;
+  }).catch(function(){if(currentSessionKey===key&&sessionGeneration===generation)link.hidden=true});
+ },0);
+}
 function authChanged(session,event){
  var user=session&&session.user,key=sessionKey(session),forceRefresh=event==="TOKEN_REFRESHED";
  if(key===currentSessionKey&&!forceRefresh){
@@ -114,8 +125,8 @@ function authChanged(session,event){
    if(renderedSessionKey===key)return;
  }
  currentSessionKey=key;sessionGeneration++;activeRequest=null;renderedSessionKey=null;currentUser=user||null;
- if(user){loadProgress(user,key,sessionGeneration)}
- else{signedOutState("سجّل الدخول لعرض التقدم المتزامن في حسابك.")}
+ if(user){updateAdminLink(user,key,sessionGeneration);loadProgress(user,key,sessionGeneration)}
+ else{var adminLink=$("admin-link");if(adminLink)adminLink.hidden=true;signedOutState("سجّل الدخول لعرض التقدم المتزامن في حسابك.")}
 }
 function init(){
  if(!window.supabase||!window.supabase.createClient){signedOutState("تعذّر تجهيز تسجيل الدخول. أعد تحميل الصفحة أو حاول لاحقاً.");return}
