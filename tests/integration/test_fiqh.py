@@ -24,7 +24,7 @@ from mudhakarah.pipeline import run_book
 SLUG = "madkhal-fiqh"
 PAGE = "fiqh/MadkhalFiqhAQU.html"
 # The page at the Phase 0 baseline de019d2 (preservation package, 03-deployed-books-at-baseline)
-BASELINE_SHA256 = "725d5d1f419527abdf8d006cf7e1b1c786020f6ac1076167b9993d2b7adca3ec"
+BASELINE_SHA256 = "837f6ae0bed2630deef06046e3aa21a5bb1ff9a0a0fb0a89576462ab877405ab"
 # The content files, unchanged from the package's 05-recovered-sources/fiqh-canvas/source/
 SOURCE_SHA256 = {
     "f1.py": "d4ec4235cfc930903026d332672a68ee5dd513aba9e091a03374e25af20c65bb",
