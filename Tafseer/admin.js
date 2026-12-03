@@ -23,7 +23,7 @@ function number(value){return new Intl.NumberFormat("ar").format(Number(value)||
 function date(value,withTime){if(!value)return"لم يُسجّل بعد";var d=new Date(value);if(Number.isNaN(d.getTime()))return"لم يُسجّل بعد";return new Intl.DateTimeFormat("ar",{dateStyle:"medium",...(withTime?{timeStyle:"short"}:{})}).format(d)}
 function elapsed(value){if(!value)return"لم يُسجّل بعد";var d=new Date(value).getTime();if(!Number.isFinite(d))return"لم يُسجّل بعد";var delta=Date.now()-d;if(delta<0)return"غير متاح";var minutes=Math.floor(delta/60000);if(minutes<60)return"منذ "+number(Math.max(1,minutes))+" دقيقة";var hours=Math.floor(minutes/60);if(hours<24)return"منذ "+number(hours)+" ساعة";var days=Math.floor(hours/24);if(days<30)return"منذ "+number(days)+" يوم";return date(value,false)}
 function showStatus(text,isError){status.textContent=text;status.classList.toggle("error",!!isError);status.hidden=!text}
-function clean(){rows=[];selected=null;tbody.textContent="";dashboard.hidden=true;details.hidden=true;currentAccount.textContent="";auth.hidden=true}
+function clean(){rows=[];selected=null;tbody.textContent="";$("admin-kpis").textContent="";$("course-summary").textContent="";detailBody.textContent="";dashboard.hidden=true;details.hidden=true;currentAccount.textContent="";auth.hidden=true}
 function userName(row){return String(row.name||"").trim()||"طالب بلا اسم"}
 function courseData(row,key){return object(object(row.courses)[key])}
 function numeric(value){var n=Number(value);return Number.isFinite(n)&&n>0?Math.floor(n):0}
