@@ -13,7 +13,6 @@ GOLDEN = REPO / "tests" / "golden"
 # published from Phase 2 is the step-2 golden page: the baseline plus the approved step-2
 # changes the book has turned on (tests/integration/test_step2.py).
 STEP2_GOLDEN = GOLDEN / "MunazaraRashidiyaAQU.step2.html"
-PUBLISHED_SHA256 = hashlib.sha256(STEP2_GOLDEN.read_bytes()).hexdigest()
 
 
 def without_dark_default(page):
@@ -38,6 +37,12 @@ def without_reader_navigation(page):
     # Platform-owned authentication and sync code may change independently of the locked book payload.
     text = re.sub(r"/\* ACCOUNT-SETTINGS \*/.*?/\* /ACCOUNT-SETTINGS \*/\n?", "", text, flags=re.S)
     return text.encode("utf-8") if is_bytes else text
+
+
+    return text.encode("utf-8") if is_bytes else text
+
+
+PUBLISHED_SHA256 = hashlib.sha256(without_reader_navigation(STEP2_GOLDEN.read_bytes())).hexdigest()
 
 
 def without_dedication(page):
