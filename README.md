@@ -51,7 +51,7 @@
 
 - صفحات الكتب تُبنى من `books/<slug>/` بالأمر `python3 tools/build.py build <slug>`؛ لا تُعدَّل ملفات HTML المولَّدة يدوياً.
 - إضافة كتاب جديد: [docs/runbooks/adding-a-book.md](docs/runbooks/adding-a-book.md).
-- صفحات `/Tafseer/` تُنشر حالياً من مستودع [manassa-study/Tafseer](https://github.com/manassa-study/Tafseer)، فأي تغيير عليها يُنسخ إلى ذلك المستودع أيضاً.
+- كل صفحات الموقع، ومنها صفحات `/Tafseer/` والملخصات، في هذا المستودع وحده. مستودع [manassa-study/Tafseer](https://github.com/manassa-study/Tafseer) بقي مرجعاً للنسخة الأصلية فقط (تقرأه فحوص CI عند commit مثبّت)، فلا تحذفه.
 
 ---
 
