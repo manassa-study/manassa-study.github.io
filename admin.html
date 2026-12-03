@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<script>(function(){var t;try{t=localStorage.getItem("mudhakarah-theme")}catch(e){}document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")})()</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a1120">
+<title>لوحة الإدارة — منصة المذاكرة</title>
+<meta name="description" content="متابعة إدارية موجزة للحسابات وتقدم الطلاب في كتب منصة المذاكرة.">
+<link rel="icon" href="/Tafseer/favicon.png" type="image/png" sizes="48x48">
+<link rel="icon" href="/Tafseer/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/Tafseer/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+<main class="admin-shell">
+  <nav class="admin-nav" aria-label="التنقل">
+    <a class="brand" href="/portal.html"><span class="brand-mark" aria-hidden="true">م</span><span class="brand-label">منصة المذاكرة</span></a>
+    <div class="nav-actions">
+      <a class="nav-link" href="/portal.html">بوابة الطالب</a>
+      <span id="current-account" class="detail-meta" dir="ltr"></span>
+      <button id="admin-signout" class="button" type="button" hidden>تسجيل الخروج</button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <p class="eyebrow">مساحة خاصة بالإدارة</p>
+      <h1>لوحة متابعة الطلاب</h1>
+      <p class="hero-copy">ملخص الحسابات والتقدم وزيارات الكتب المسجلة. تُحسب الزيارة مرة لكل كتاب خلال نافذة ٣٠ دقيقة، ويبدأ عدّ الزيارات بعد إطلاق التحديث؛ ولا تمثل الزيارات قياساً للوقت أو التفاعل.</p>
+    </div>
+    <button id="refresh" class="button" type="button" hidden>تحديث البيانات</button>
+  </header>
+
+  <section id="admin-auth" class="panel" aria-label="تسجيل الدخول">
+    <p id="admin-status" class="status" role="status" aria-live="polite">جارٍ تجهيز لوحة المتابعة…</p>
+    <button id="admin-signin" class="button primary" type="button">الدخول بحساب Google</button>
+  </section>
+
+  <section id="admin-dashboard" hidden>
+    <div id="admin-kpis" class="kpis" aria-label="مؤشرات الحسابات"></div>
+
+    <div class="section-title">
+      <div><h2>التقدم عبر الكتب المنشورة</h2><p>إجماليات المطالب المكتملة والبطاقات المتقنة ومحاولات الاختبار المحفوظة.</p></div>
+    </div>
+    <div id="course-summary" class="course-grid"></div>
+
+    <section id="student-details" class="panel" hidden aria-label="تفاصيل الطالب">
+      <div id="student-detail-body"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="students-title">
+      <div class="section-title">
+        <div><h2 id="students-title">الحسابات المسجلة</h2><p>ابحث بالاسم أو البريد، وافتح تفاصيل أي حساب لمراجعة تقدمه في كل كتاب.</p></div>
+      </div>
+      <div class="toolbar">
+        <input id="student-search" class="search" type="search" autocomplete="off" placeholder="ابحث بالاسم أو البريد الإلكتروني" aria-label="ابحث عن طالب">
+        <select id="student-sort" class="select" aria-label="ترتيب الحسابات">
+          <option value="activity">الأحدث نشاطاً</option>
+          <option value="registered">الأحدث تسجيلاً</option>
+          <option value="name">الاسم</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">الطالب</th><th scope="col">البريد</th><th scope="col">تاريخ التسجيل</th><th scope="col">آخر نشاط مسجل</th><th scope="col">مطالب مكتملة</th><th scope="col">بطاقات متقنة</th><th scope="col">محاولات اختبار</th><th scope="col">زيارات الكتب</th><th scope="col">التفاصيل</th></tr></thead>
+          <tbody id="student-rows"></tbody>
+        </table>
+      </div>
+      <div class="pager">
+        <button id="page-prev" class="button" type="button">السابق</button>
+        <span id="page-label" aria-live="polite"></span>
+        <button id="page-next" class="button" type="button">التالي</button>
+      </div>
+    </section>
+  </section>
+
+  <p class="footnote">تعرض اللوحة بيانات تعريفية محدودة ومجاميع تقدم وزيارات الكتب للحسابات المسجلة. يبدأ عدّ الزيارات بعد إطلاق التحديث، ولا تُستنتج زيارات قديمة من سجلات التقدم. لا تمثل الزيارة مدة الدراسة أو التفاعل.</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" defer></script>
+<script src="/admin.js" defer></script>
+</body>
+</html>
