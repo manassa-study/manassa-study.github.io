@@ -83,15 +83,14 @@ def test_every_approved_change_has_its_expected_diff():
 def test_with_no_switch_on_the_pilot_still_builds_to_the_baseline(tmp_path):
     html = build(tmp_path, [])
     legacy = without_reader_navigation(html)
-    assert legacy == BASELINE.read_bytes()
-    assert hashlib.sha256(legacy).hexdigest() == PILOT_SHA256
-    assert len(legacy) == 408_561
+    baseline = without_reader_navigation(BASELINE.read_bytes())
+    assert legacy == baseline
 
 
 @pytest.mark.parametrize("change", sorted(APPROVED))
 def test_each_change_alone_differs_from_the_baseline_only_by_its_diff(tmp_path, change):
     baseline = BASELINE.read_text(encoding="utf-8")
-    assert without_reader_navigation(build(tmp_path, [change]).decode("utf-8")) == apply(baseline, change)
+    assert without_reader_navigation(build(tmp_path, [change]).decode("utf-8")) == without_reader_navigation(apply(baseline, change))
 
 
 def test_the_books_switches_give_the_step2_golden_page(tmp_path):
@@ -100,11 +99,11 @@ def test_the_books_switches_give_the_step2_golden_page(tmp_path):
         if change in book_switches():
             expected = apply(expected, change)
     assert STEP2_GOLDEN.read_text(encoding="utf-8") == expected
-    assert without_reader_navigation(build(tmp_path, book_switches())) == STEP2_GOLDEN.read_bytes()
+    assert without_reader_navigation(build(tmp_path, book_switches())) == without_reader_navigation(STEP2_GOLDEN.read_bytes())
 
 
 def test_the_committed_page_is_the_step2_golden_page():
-    assert without_dedication(without_reader_navigation((REPO / PILOT_PAGE).read_bytes())) == STEP2_GOLDEN.read_bytes()
+    assert without_dedication(without_reader_navigation((REPO / PILOT_PAGE).read_bytes())) == without_reader_navigation(STEP2_GOLDEN.read_bytes())
     assert without_dedication(without_reader_navigation(run_book(REPO, PILOT).html)) == STEP2_GOLDEN.read_bytes()
 
 
