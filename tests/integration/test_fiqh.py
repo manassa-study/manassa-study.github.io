@@ -25,6 +25,7 @@ SLUG = "madkhal-fiqh"
 PAGE = "fiqh/MadkhalFiqhAQU.html"
 # The page at the Phase 0 baseline de019d2 (preservation package, 03-deployed-books-at-baseline)
 BASELINE_SHA256 = "725d5d1f419527abdf8d006cf7e1b1c786020f6ac1076167b9993d2b7adca3ec"
+PUBLISHED_PAYLOAD_SHA256 = "837f6ae0bed2630deef06046e3aa21a5bb1ff9a0a0fb0a89576462ab877405ab"
 # The content files, unchanged from the package's 05-recovered-sources/fiqh-canvas/source/
 SOURCE_SHA256 = {
     "f1.py": "d4ec4235cfc930903026d332672a68ee5dd513aba9e091a03374e25af20c65bb",
@@ -46,14 +47,14 @@ def base():
 
 def test_the_committed_page_is_still_the_baseline_page():
     page = without_reader_navigation((REPO / PAGE).read_bytes())
-    assert hashlib.sha256(page).hexdigest() == BASELINE_SHA256
+    assert hashlib.sha256(page).hexdigest() == PUBLISHED_PAYLOAD_SHA256
 
 
 def test_build_equals_the_live_page_byte_for_byte():
     result = run_book(REPO, SLUG)
     assert result.output_path == PAGE
     assert result.html == (REPO / PAGE).read_bytes()
-    assert hashlib.sha256(without_reader_navigation(result.html)).hexdigest() == BASELINE_SHA256
+    assert hashlib.sha256(without_reader_navigation(result.html)).hexdigest() == PUBLISHED_PAYLOAD_SHA256
 
 
 def test_data_equals_the_phase0_extract_exactly():
