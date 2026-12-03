@@ -82,7 +82,15 @@ function showDetails(row){
  details.scrollIntoView({behavior:"smooth",block:"start"})
 }
 function render(data){rows=Array.isArray(data)?data.map(function(row){return Object.assign({},row,{courses:object(row.courses)})}):[];dashboard.hidden=false;renderSummary();renderTable();showStatus("",false)}
+function shouldForwardLegacy(session){
+ if(location.pathname!=="/Tafseer/admin.html")return false;
+ if(session&&session.user){location.replace("/admin.html");return true}
+ var callbackPending=/(?:[?&]code=|#(?:access_token|error)=)/.test(location.search+location.hash);
+ if(!callbackPending){location.replace("/admin.html");return true}
+ return false
+}
 function load(session){
+ if(shouldForwardLegacy(session))return;
  var ticket=++generation,account=session&&session.user;
  clean();
  if(!account){auth.hidden=false;signin.hidden=false;signout.hidden=true;$("refresh").hidden=true;showStatus("سجّل الدخول بحساب المدير لعرض لوحة المتابعة.",false);currentAccount.textContent="";return}
@@ -96,7 +104,7 @@ function load(session){
 function init(){
  if(!window.supabase||!window.supabase.createClient){showStatus("تعذّر تجهيز تسجيل الدخول. أعد تحميل الصفحة لاحقاً.",true);signin.disabled=true;return}
  try{client=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,detectSessionInUrl:true,flowType:"pkce",storageKey:"study-auth"}})}catch(e){showStatus("تعذّر تجهيز تسجيل الدخول.",true);return}
- signin.addEventListener("click",function(){signin.disabled=true;client.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:"select_account"}}}).then(function(r){signin.disabled=false;if(r.error)showStatus("تعذّر بدء تسجيل الدخول. حاول مرة أخرى.",true)}).catch(function(){signin.disabled=false;showStatus("تعذّر بدء تسجيل الدخول. حاول مرة أخرى.",true)})});
+ signin.addEventListener("click",function(){signin.disabled=true;client.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+"/Tafseer/admin.html",queryParams:{prompt:"select_account"}}}).then(function(r){signin.disabled=false;if(r.error)showStatus("تعذّر بدء تسجيل الدخول. حاول مرة أخرى.",true)}).catch(function(){signin.disabled=false;showStatus("تعذّر بدء تسجيل الدخول. حاول مرة أخرى.",true)})});
  signout.addEventListener("click",function(){signout.disabled=true;client.auth.signOut().then(function(r){signout.disabled=false;if(r.error)showStatus("تعذّر تسجيل الخروج.",true)}).catch(function(){signout.disabled=false;showStatus("تعذّر تسجيل الخروج.",true)})});
  search.addEventListener("input",function(){page=0;renderTable()});sort.addEventListener("change",function(){page=0;renderTable()});
  prev.addEventListener("click",function(){page=Math.max(0,page-1);renderTable()});next.addEventListener("click",function(){page++;renderTable()});
