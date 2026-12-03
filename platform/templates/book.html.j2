@@ -1,5 +1,30 @@
 {% include "partials/head.html.j2" %}<style>
-{% include "partials/styles.css.j2" %}</style>
+{% include "partials/styles.css.j2" %}</style>{% if features.block_kinds %}<style>
+:root{--k-sharh:#1f5fa6;--k-sharh-soft:#e7eff9;--k-radd:#6b3fa0;--k-radd-soft:#f0e8f8;--k-hash:#7a6248;--k-hash-soft:#f3ece3}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--k-sharh:#8bb8f0;--k-sharh-soft:#16243a;--k-radd:#c9a6f0;--k-radd-soft:#271b36;--k-hash:#d9bf9c;--k-hash-soft:#2a2219}}
+:root[data-theme="dark"]{--k-sharh:#8bb8f0;--k-sharh-soft:#16243a;--k-radd:#c9a6f0;--k-radd-soft:#271b36;--k-hash:#d9bf9c;--k-hash-soft:#2a2219}
+.ktag{display:inline-block;font-family:var(--f-ui);font-size:11.5px;font-weight:700;line-height:1.5;padding:2px 10px;border-radius:999px;margin-inline-end:8px;vertical-align:2px;white-space:nowrap}
+.blk.k-matn,.blk.k-sharh,.blk.k-radd{border-radius:12px;padding:14px 18px;margin-block:10px;border-bottom:0}
+.blk.k-matn{background:var(--surface-2);border-inline-start:5px solid var(--accent)}
+.blk.k-matn .ktag{background:var(--accent);color:var(--accent-ink)}
+.blk.k-matn .blk-b p{font-family:var(--f-read);font-size:1.1em;line-height:2.25}
+.blk.k-hashiya .ktag,.blk.k-muq .ktag{background:var(--k-hash-soft);color:var(--k-hash);border:1px solid color-mix(in srgb,var(--k-hash) 35%,transparent)}
+.blk.k-sharh{background:var(--k-sharh-soft);border:1.5px dashed color-mix(in srgb,var(--k-sharh) 70%,transparent)}
+.blk.k-sharh h3{color:var(--k-sharh)}
+.blk.k-sharh .ktag{background:var(--k-sharh);color:#fff}
+.blk.k-radd{background:var(--k-radd-soft);border:1px solid color-mix(in srgb,var(--k-radd) 35%,transparent);border-inline-start:5px solid var(--k-radd)}
+.blk.k-radd h3{color:var(--k-radd)}
+.blk.k-radd .ktag{background:var(--k-radd);color:#fff}
+:root[data-theme="dark"] .blk.k-sharh .ktag,:root[data-theme="dark"] .blk.k-radd .ktag{color:#10141c}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .blk.k-sharh .ktag,:root:not([data-theme="light"]) .blk.k-radd .ktag{color:#10141c}}
+.blk .cmp.in-topic{margin-top:4px}
+.klegend{display:flex;flex-wrap:wrap;gap:6px 8px;margin:2px 0 6px;font-family:var(--f-ui);font-size:12px;font-weight:700}
+.klegend span{padding:3px 10px;border-radius:999px;border:1px solid var(--line)}
+.klegend .k-matn{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.klegend .k-hashiya{background:var(--k-hash-soft);color:var(--k-hash)}
+.klegend .k-sharh{background:var(--k-sharh-soft);color:var(--k-sharh);border:1.5px dashed var(--k-sharh)}
+.klegend .k-radd{background:var(--k-radd-soft);color:var(--k-radd)}
+</style>{% endif %}
 
 <header class="topbar">
   <div class="topbar-in">
@@ -30,7 +55,10 @@
       <section><b>ملخصات PDF</b><a href="/Tafseer/summary.html?c=manahij">مناهج المفسرين</a><a href="/Tafseer/summary.html?c=usool">أصول كتابة البحث العلمي</a></section>
 {% if book.output != "hadith/TakhreejAsaneedAQU.html" %}      <section><b>الحديث وعلومه</b><a href="/hadith/TakhreejAsaneedAQU.html">التخريج ودراسة الأسانيد</a></section>{% endif %}
 {% if book.output != "fiqh/MadkhalFiqhAQU.html" %}      <section><b>الفقه وأصوله</b><a href="/fiqh/MadkhalFiqhAQU.html">المدخل إلى الفقه الإسلامي</a></section>{% endif %}
-{% if book.output != "mantiq/MunazaraRashidiyaAQU.html" %}      <section><b>المنطق والمناظرة</b><a href="/mantiq/MunazaraRashidiyaAQU.html">المناظرة الرشيدية</a></section>{% endif %}
+      <section><b>المنطق والمناظرة</b>
+{% if book.output != "mantiq/MunazaraRashidiyaAQU.html" %}        <a href="/mantiq/MunazaraRashidiyaAQU.html">المناظرة الرشيدية</a>{% endif %}
+{% if book.output != "mantiq/HidayatHikmaAQU.html" %}        <a href="/mantiq/HidayatHikmaAQU.html">هداية الحكمة</a>{% endif %}
+      </section>
     </nav>
   </details>
 </div>

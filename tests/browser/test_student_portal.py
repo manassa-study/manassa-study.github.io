@@ -229,6 +229,7 @@ BOOKS = [
     ("takhreej-asaneed-v1", "t1", "1"),
     ("tareekh-tafseer-v1", "t1", "1"),
     ("tajweed-3-v1", "t1", "1"),
+    ("hidayat-hikma-v1", "t1", "1"),
 ]
 
 
@@ -264,8 +265,8 @@ def test_only_published_topic_and_card_ids_count_for_each_book_and_totals(browse
                 assert stats.nth(0).inner_text() == localized(1)
                 assert stats.nth(1).inner_text() == localized(2 if index == 2 else 1)
             summary = page.locator("#summary-grid .metric strong")
-            assert summary.nth(0).inner_text() == localized(6)
-            assert summary.nth(1).inner_text() == localized(7)
+            assert summary.nth(0).inner_text() == localized(7)
+            assert summary.nth(1).inner_text() == localized(8)
             assert errors == []
         finally:
             context.close()
@@ -345,6 +346,7 @@ PUBLISHED_READERS = {
     "takhreej-asaneed-v1": "/hadith/TakhreejAsaneedAQU.html",
     "tareekh-tafseer-v1": "/Tafseer/TareekhTafseerAQU.html",
     "tajweed-3-v1": "/Tafseer/Tajweed3AQU.html",
+    "hidayat-hikma-v1": "/mantiq/HidayatHikmaAQU.html",
 }
 
 

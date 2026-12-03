@@ -142,6 +142,7 @@ def test_student_portal_is_linked_and_reads_existing_progress_only():
         ("takhreej-asaneed-v1", "/hadith/TakhreejAsaneedAQU.html"),
         ("tareekh-tafseer-v1", "/Tafseer/TareekhTafseerAQU.html"),
         ("tajweed-3-v1", "/Tafseer/Tajweed3AQU.html"),
+        ("hidayat-hikma-v1", "/mantiq/HidayatHikmaAQU.html"),
     ):
         assert key in script
         assert route in script
