@@ -104,7 +104,7 @@ def test_the_books_switches_give_the_step2_golden_page(tmp_path):
 
 def test_the_committed_page_is_the_step2_golden_page():
     assert without_dedication(without_reader_navigation((REPO / PILOT_PAGE).read_bytes())) == without_reader_navigation(STEP2_GOLDEN.read_bytes())
-    assert without_dedication(without_reader_navigation(run_book(REPO, PILOT).html)) == STEP2_GOLDEN.read_bytes()
+    assert without_dedication(without_reader_navigation(run_book(REPO, PILOT).html)) == without_reader_navigation(STEP2_GOLDEN.read_bytes())
 
 
 def test_s2_3_moves_every_listed_word_out_of_the_app_script_body():
