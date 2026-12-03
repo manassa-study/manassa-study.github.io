@@ -1574,6 +1574,7 @@ route();
   function pull(sessionUser,expectedGeneration){
     var account=sessionUser||user,generation=expectedGeneration==null?authGeneration:expectedGeneration;
     if(!account||!sb||!isCurrentAccount(account.id,generation))return Promise.resolve();
+    try{sb.rpc("record_course_visit",{p_course:KEY}).then(function(){},function(){});}catch(e){}
     status("جارٍ مزامنة تقدّمك…");
     return sb.from("progress").select("state").eq("user_id",account.id).eq("course",KEY).maybeSingle().then(function(r){
       if(!isCurrentAccount(account.id,generation))return;
