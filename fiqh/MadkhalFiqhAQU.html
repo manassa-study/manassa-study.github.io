@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>[hidden]{display:none!important}body{margin:0}</style><link rel="icon" href="https://manassa-study.github.io/Tafseer/favicon.png" type="image/png" sizes="48x48"><link rel="icon" href="https://manassa-study.github.io/Tafseer/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="https://manassa-study.github.io/Tafseer/apple-touch-icon.png"><title>المدخل إلى الفقه الإسلامي — منصة المذاكرة</title><meta name="description" content="كتاب «المدخل إلى الفقه الإسلامي» للدكتورة أسماء فتحي: الشريعة والفقه والقانون، وتاريخ التشريع في عصر الرسالة والصحابة والتابعين. ملخصات وخرائط ذهنية وبطاقات واختبارات، على منصة المذاكرة."><meta name="theme-color" content="#3a1235"><meta property="og:title" content="المدخل إلى الفقه الإسلامي — منصة المذاكرة"><meta property="og:description" content="كتاب «المدخل إلى الفقه الإسلامي» للدكتورة أسماء فتحي: الشريعة والفقه والقانون، وتاريخ التشريع في عصر الرسالة والصحابة والتابعين. ملخصات وخرائط ذهنية وبطاقات واختبارات، على منصة المذاكرة."><meta property="og:type" content="website"><meta property="og:site_name" content="منصة المذاكرة"><meta property="og:url" content="https://manassa-study.github.io/fiqh/MadkhalFiqhAQU.html"><meta property="og:image" content="https://manassa-study.github.io/fiqh/og-madkhal.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ar_AR"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://manassa-study.github.io/fiqh/og-madkhal.jpg"></head><body>
 <meta name="claude:viewport-fit-sides" content="cover">
-<script>document.documentElement.setAttribute("dir","rtl");document.documentElement.setAttribute("lang","ar");try{var _t=JSON.parse(localStorage.getItem("madkhal-fiqh-v1")||"{}").theme;}catch(e){}document.documentElement.setAttribute("data-theme",_t==="dark"?"dark":"light");</script>
+<script>document.documentElement.setAttribute("dir","rtl");document.documentElement.setAttribute("lang","ar");try{var _t=JSON.parse(localStorage.getItem("madkhal-fiqh-v1")||"{}").theme;}catch(e){}/* dark-default:start */try{_t=_t||localStorage.getItem("mudhakarah-theme")}catch(e){}_t=_t==="light"?"light":"dark";/* dark-default:end */document.documentElement.setAttribute("data-theme",_t==="dark"?"dark":"light");</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Amiri+Quran&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=El+Messiri:wght@500;600;700&family=Aref+Ruqaa:wght@400;700&family=Scheherazade+New:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@500;600;700&family=Tajawal:wght@400;500;700;800&display=swap">
@@ -1362,6 +1362,32 @@ function applyPrefs(){
 $("#themeBtn").onclick=()=>{S.theme=S.theme==="dark"?"light":"dark";save();applyPrefs();};
 $("#fontBtn").onclick=()=>{const steps=[1,1.12,1.25,.92];const i=steps.indexOf(S.scale||1);S.scale=steps[(i+1)%steps.length];save();applyPrefs();};
 applyPrefs();
+/* dark-default:start (dark is the default; the choice is shared with the rest of the site) */
+const SITE_THEME="mudhakarah-theme",THEME_INTRO="mudhakarah-theme-intro";
+function siteTheme(){try{return localStorage.getItem(SITE_THEME)}catch(e){return null}}
+function themeNow(){return S.theme||siteTheme()||"dark"}
+function keepTheme(){try{if(S.theme)localStorage.setItem(SITE_THEME,S.theme)}catch(e){}}
+applyPrefs=function(){
+  document.documentElement.setAttribute("data-theme",themeNow()==="light"?"light":"dark");
+  document.documentElement.style.setProperty("--scale",S.scale||1);
+};
+function themeIntroClose(){const d=document.getElementById("thIntro");if(d)d.remove();}
+function setTheme(v){S.theme=v;save();keepTheme();applyPrefs();themeIntroClose();}
+$("#themeBtn").onclick=()=>setTheme(themeNow()==="dark"?"light":"dark");
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#accTheme [data-v]"))setTimeout(()=>{keepTheme();themeIntroClose();},0);});
+/* first visit with no saved theme: say once that the site is dark and offer light */
+function themeIntro(){
+  if(S.theme||siteTheme())return;
+  const wel=document.getElementById("wel");if(wel&&!wel.hidden){setTimeout(themeIntro,800);return;}
+  try{if(localStorage.getItem(THEME_INTRO))return;localStorage.setItem(THEME_INTRO,"1");}catch(e){return;}
+  const d=document.createElement("div");d.id="thIntro";d.className="th-intro";d.setAttribute("role","dialog");d.setAttribute("aria-labelledby","thIntroT");
+  d.innerHTML='<p class="th-intro-t" id="thIntroT">المنصة الآن بالوضع الليلي</p><p class="th-intro-p">هل تفضّل الوضع النهاري؟ يمكنك تغيير الوضع في أي وقت من زر القمر أعلى الصفحة.</p><div class="th-intro-b"><button type="button" class="th-intro-light" data-v="light">التبديل إلى النهاري</button><button type="button" class="th-intro-dark" data-v="dark">البقاء على الليلي</button></div>';
+  d.onclick=e=>{const v=e.target.dataset&&e.target.dataset.v;if(v)setTheme(v);};
+  document.body.appendChild(d);
+}
+applyPrefs();
+setTimeout(themeIntro,700);
+/* dark-default:end */
 
 
 
@@ -1425,7 +1451,7 @@ route();
   function dec(s){return JSON.parse(decodeURIComponent(escape(atob(s.replace(/\s+/g,"")))))}
   function cnt(o){return o?Object.keys(o).filter(function(k){return o[k]}).length:0}
   function paint(){
-    if(!host){var th=S.theme==="dark"?"dark":"light",sc=String(S.scale||1);
+    if(!host){var th=/* dark-default:start (the shown theme; the legacy test after it is never reached) */(themeNow()==="light"?"light":"dark")||/* dark-default:end */S.theme==="dark"?"dark":"light",sc=String(S.scale||1);
       g("accTheme").querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.v===th)});
       g("accSize").querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.v===sc)});}
     var tot=(typeof TOPICS!=="undefined"&&TOPICS.length)||0,st=g("accStats");st.textContent="";
@@ -1597,6 +1623,18 @@ details.blk:not([open])>summary::after{content:"عرض";flex:none;align-self:cen
 .book-switch-menu b{display:block;padding:7px 8px 3px;color:var(--muted);font-size:12px}
 .book-switch-menu a{display:block;padding:7px 8px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:13.5px;line-height:1.5}
 .book-switch-menu a:hover{background:var(--surface-2)}
+/* dark-default:start (first-visit note about the dark default) */
+.th-intro{position:fixed;z-index:2147483000;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(420px,calc(100vw - 32px));padding:16px 18px 14px;border-radius:16px;background:#111b2e;color:#e6ebf4;border:1px solid rgba(240,201,107,.45);box-shadow:0 14px 40px rgba(0,0,0,.45);direction:rtl;text-align:right;font-family:"Tajawal","Noto Kufi Arabic",system-ui,sans-serif;animation:th-intro-in .25s ease-out}
+.th-intro-t{margin:0 0 4px;font-family:"Noto Kufi Arabic","Tajawal",sans-serif;font-size:15.5px;font-weight:700;color:#f0c96b}
+.th-intro-p{margin:0 0 12px;font-size:14.5px;line-height:1.75;color:#c9d3e3}
+.th-intro-b{display:flex;flex-wrap:wrap;gap:8px}
+.th-intro-b button{flex:1 1 140px;min-height:42px;padding:8px 12px;border-radius:10px;font:700 14px "Tajawal","Noto Kufi Arabic",system-ui,sans-serif;cursor:pointer}
+.th-intro-light{border:0;background:linear-gradient(180deg,#f3d27e,#c9972b);color:#2a1d02}
+.th-intro-dark{border:1px solid rgba(240,201,107,.45);background:transparent;color:#e6ebf4}
+.th-intro-b button:focus-visible{outline:3px solid #f0c96b;outline-offset:2px}
+@keyframes th-intro-in{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.th-intro{animation:none}}
+/* dark-default:end */
 /* reader-layout:start (wider desktop layout and larger reading text) */
 .topbar-in,.shell{max-width:1480px}
 .reading{max-width:none}

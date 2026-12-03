@@ -53,12 +53,10 @@ a:focus-visible,button:focus-visible { outline:3px solid var(--gold); outline-of
   .team-card { grid-template-columns:1fr; justify-items:center; text-align:center; }
   .page-section { border-radius:18px; }
 }
-@media(prefers-color-scheme:dark) {
-  :root { --paper:#0a1120; --surface:#111b2e; --line:#24324a; --ink:#e6ebf4; --muted:#b3bfd2; --gold-ink:#f0c96b; --shadow:0 2px 4px rgba(0,0,0,.3),0 12px 32px rgba(0,0,0,.35); }
-  .page-card,.team-card { background:#17243a; }
-  .page-note,.policy-disclaimer { background:#17243a; }
-  .policy-section a { color:#f0c96b; }
-}
+:root[data-theme="dark"]{ --paper:#0a1120; --surface:#111b2e; --line:#24324a; --ink:#e6ebf4; --muted:#b3bfd2; --gold-ink:#f0c96b; --shadow:0 2px 4px rgba(0,0,0,.3),0 12px 32px rgba(0,0,0,.35); }
+:root[data-theme="dark"] .page-card,:root[data-theme="dark"] .team-card{ background:#17243a; }
+:root[data-theme="dark"] .page-note,:root[data-theme="dark"] .policy-disclaimer{ background:#17243a; }
+:root[data-theme="dark"] .policy-section a{ color:#f0c96b; }
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after { scroll-behavior:auto !important; transition:none !important; animation:none !important; }
 }

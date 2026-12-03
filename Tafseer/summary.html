@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script>(function(){var t;try{t=localStorage.getItem("mudhakarah-theme")}catch(e){}document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ملخص المقرر — منصة المذاكرة</title>
 <meta name="theme-color" content="#0b2a52">
@@ -27,7 +28,7 @@
   --navy-1:#071d3d; --navy-2:#0b2a52; --gold:#c9972b; --gold-2:#f0c96b;
   --f-title:"Aref Ruqaa",serif; --f-head:"Noto Kufi Arabic","Tajawal",sans-serif; --f-ui:"Tajawal","Noto Kufi Arabic",system-ui,sans-serif;
 }
-@media (prefers-color-scheme: dark){:root{--paper:#0a1120;--surface:#111b2e;--line:#24324a;--ink:#e6ebf4;--muted:#9aa8c0}}
+:root[data-theme="dark"]{--paper:#0a1120;--surface:#111b2e;--line:#24324a;--ink:#e6ebf4;--muted:#9aa8c0}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--paper);color:var(--ink);font-family:var(--f-ui);min-height:100vh}
@@ -42,6 +43,7 @@ body{background:var(--paper);color:var(--ink);font-family:var(--f-ui);min-height
 .btn svg{width:18px;height:18px}
 .tools{display:flex;gap:8px;align-items:center}
 .zoom{display:flex;gap:4px}
+.btn.theme{width:40px;padding:0;color:#f0c96b}.btn.theme svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .zoom .btn{width:40px;padding:0;font-size:20px}
 .count{font:500 13px var(--f-ui);color:#cfdcf0;min-width:62px;text-align:center}
 @media (max-width:640px){.zoom,.count{display:none}.btn .lbl{display:none}.btn{padding:0 11px}}
@@ -61,6 +63,7 @@ body{background:var(--paper);color:var(--ink);font-family:var(--f-ui);min-height
   <h1 id="title">ملخص المقرر</h1>
   <div class="tools">
     <span class="count" id="count" aria-live="polite"></span>
+    <button class="btn theme" type="button" data-theme-toggle aria-label="التبديل إلى الوضع النهاري"></button>
     <div class="zoom"><button class="btn" id="zout" aria-label="تصغير">−</button><button class="btn" id="zin" aria-label="تكبير">+</button></div>
     <a class="btn gold" id="dl" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="lbl">تحميل PDF</span></a>
   </div>
@@ -100,6 +103,7 @@ body{background:var(--paper);color:var(--ink);font-family:var(--f-ui);min-height
   var rt; addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(layout,200);});
 })();
 </script>
+<script src="/site-theme.js" defer></script>
 <script src="https://manassa-study.github.io/report.js" defer></script>
 </body>
 </html>

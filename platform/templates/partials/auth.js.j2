@@ -12,7 +12,7 @@
   function dec(s){return JSON.parse(decodeURIComponent(escape(atob(s.replace(/\s+/g,"")))))}
   function cnt(o){return o?Object.keys(o).filter(function(k){return o[k]}).length:0}
   function paint(){
-    if(!host){var th=S.theme==="dark"?"dark":"light",sc=String(S.scale||1);
+    if(!host){var th=/* dark-default:start (the shown theme; the legacy test after it is never reached) */(themeNow()==="light"?"light":"dark")||/* dark-default:end */S.theme==="dark"?"dark":"light",sc=String(S.scale||1);
       g("accTheme").querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.v===th)});
       g("accSize").querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.v===sc)});}
     var tot=(typeof TOPICS!=="undefined"&&TOPICS.length)||0,st=g("accStats");st.textContent="";

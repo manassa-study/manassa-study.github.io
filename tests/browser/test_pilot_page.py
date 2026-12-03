@@ -191,7 +191,9 @@ def test_progress_is_saved_under_the_book_storage_key(open_page, page_url):
     page.goto(page_url + "#review-cards")
     page.reload()
     assert stored(page)["registered"] is True
-    assert page.evaluate("Object.keys(localStorage)") == [STORAGE_KEY]
+    # besides the book's key, only the site-wide theme keys (shared by every page)
+    keys = page.evaluate("Object.keys(localStorage)")
+    assert [k for k in keys if not k.startswith("mudhakarah-theme")] == [STORAGE_KEY]
     assert errors == []
 
 

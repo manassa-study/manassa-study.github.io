@@ -16,10 +16,20 @@ STEP2_GOLDEN = GOLDEN / "MunazaraRashidiyaAQU.step2.html"
 PUBLISHED_SHA256 = hashlib.sha256(STEP2_GOLDEN.read_bytes()).hexdigest()
 
 
-def without_reader_navigation(page):
-    """Remove the separately tested reader navigation to compare legacy book output."""
+def without_dark_default(page):
+    """Remove the dark-default theme blocks (marked dark-default:start/end and tested in
+    tests/unit/test_dark_theme_default.py) to compare legacy book output."""
     is_bytes = isinstance(page, bytes)
     text = page.decode("utf-8") if is_bytes else page
+    text = re.sub(r'/\* dark-default:start[^*]*\*/.*?/\* dark-default:end \*/\n?', "", text, flags=re.S)
+    return text.encode("utf-8") if is_bytes else text
+
+
+def without_reader_navigation(page):
+    """Remove the separately tested reader navigation (and the dark-default theme blocks)
+    to compare legacy book output."""
+    is_bytes = isinstance(page, bytes)
+    text = without_dark_default(page.decode("utf-8") if is_bytes else page)
     text = re.sub(r'<div class="book-switch-wrap">.*?</div>\s*(?=<div class="shell">)', "", text, flags=re.S)
     text = re.sub(r'\n\.book-switch-wrap\{.*?\.book-switch-menu a:hover\{[^\n]*\}', "", text, flags=re.S)
     text = re.sub(r'\n/\* reader-layout:start .*?/\* reader-layout:end \*/', "", text, flags=re.S)
