@@ -171,6 +171,15 @@ footer .du{font-family:var(--f-read);font-size:19px;color:var(--gold-ink);displa
 .card.pdf h2{font-size:clamp(28px,5vw,36px)}
 .meta{font-size:14px;color:var(--muted)}
 .home-link{display:inline-flex;align-items:center;gap:6px;margin:0 0 18px;font-family:var(--f-head);font-size:14px;font-weight:600;color:var(--gold-2);text-decoration:none;padding:5px 14px;border-radius:999px;border:1px solid rgba(240,201,107,.45);background:rgba(240,201,107,.08)}.home-link:hover{background:rgba(240,201,107,.18)}
+.hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:20px auto 0}
+.hero-actions a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border:1px solid #dbe5f5;border-radius:12px;color:#fff;font-weight:700;text-decoration:none}
+.hero-actions .primary{background:#f3d27e;border-color:#f3d27e;color:#2a1d02}
+.hero-actions a:hover{text-decoration:underline}
+.card .tags a{color:inherit;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:36px}
+.card .go{color:inherit;text-decoration:underline;text-underline-offset:4px}
+.card:focus-within{border-color:var(--gold)}
+.hero-actions a:focus-visible,.card a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#books{scroll-margin-top:6rem}
 </style>
 </head>
 <body>
@@ -192,40 +201,43 @@ footer .du{font-family:var(--f-read);font-size:19px;color:var(--gold-ink);displa
   <h1>منصة المذاكرة</h1>
   <div class="ornament" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 4.4L19 5l-1.4 4.4L22 12l-4.4 2.6L19 19l-4.4-1.4L12 22l-2.6-4.4L5 19l1.4-4.4L2 12l4.4-2.6L5 5l4.4 1.4z"/></svg></div>
   <p class="lead">ملخصات وخرائط ذهنية وبطاقات واختبارات، في مكان واحد. اختر علماً لتصفح كتبه ومواده.</p>
-  <p class="hint" aria-hidden="true">✨ حرّك <b>الفأرة</b> أو <b>إصبعك</b> على الصفحة</p>
+  <div class="hero-actions">
+    <a class="primary" href="#books">تصفح الكتب</a>
+    <a href="/portal.html">بوابة الطالب</a>
+  </div>
 </header>
 
 <main>
-  <p class="section-label" id="books">تصفح حسب العلم</p>
+  <p class="section-label" id="books" tabindex="-1">تصفح حسب العلم</p>
   <div class="grid">
-    <a class="card reveal blue" href="/Tafseer/">
+    <article class="card reveal blue">
       <div class="card-top">
         <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5C4 4.5 7 4.3 12 6c5-1.7 8-1.5 10-.5V19c-2-1-5-1.2-10 .5C7 17.8 4 18 2 19z"/><path d="M12 6v13.5"/></svg></span>
         <span class="badge">٣ كتب · ملخصان PDF</span><h2>علوم القرآن والتفسير</h2><p class="en">Quranic Studies &amp; Tafsir</p>
       </div>
-      <div class="card-body"><p>كتب في تاريخ التفسير ومناهجه والتجويد، مع ملخصات PDF للقراءة والتحميل.</p><ul class="tags"><li>كتب أكاديمية</li><li>دراسة تاريخ التفسير</li><li>دراسة التفسير المقارن</li><li>التلاوة والحفظ والتجويد ٣</li><li>ملخصات PDF</li></ul><span class="go">تصفح كتب العلم <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div>
-    </a>
-    <a class="card reveal green" href="/hadith.html">
+      <div class="card-body"><p>كتب في تاريخ التفسير ومناهجه والتجويد، مع ملخصات PDF للقراءة والتحميل.</p><ul class="tags"><li>كتب أكاديمية</li><li><a href="/Tafseer/TareekhTafseerAQU.html">دراسة تاريخ التفسير</a></li><li><a href="/Tafseer/TafseerMaqaranAQU.html">دراسة التفسير المقارن</a></li><li><a href="/Tafseer/Tajweed3AQU.html">التلاوة والحفظ والتجويد ٣</a></li><li>ملخصات PDF</li></ul><a class="go" href="/Tafseer/">تصفح كتب العلم <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></div>
+    </article>
+    <article class="card reveal green">
       <div class="card-top">
         <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span>
         <span class="badge">كتاب واحد</span><h2>الحديث وعلومه</h2><p class="en">Hadith Sciences</p>
       </div>
-      <div class="card-body"><p>التخريج ودراسة الأسانيد وكتب الرجال والجرح والتعديل.</p><ul class="tags"><li>كتب أكاديمية</li><li>التخريج ودراسة الأسانيد</li></ul><span class="go">تصفح كتب العلم <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div>
-    </a>
-    <a class="card reveal plum" href="/fiqh.html">
+      <div class="card-body"><p>التخريج ودراسة الأسانيد وكتب الرجال والجرح والتعديل.</p><ul class="tags"><li>كتب أكاديمية</li><li><a href="/hadith/TakhreejAsaneedAQU.html">التخريج ودراسة الأسانيد</a></li></ul><a class="go" href="/hadith.html">تصفح كتب العلم <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></div>
+    </article>
+    <article class="card reveal plum">
       <div class="card-top">
         <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 21h14"/><path d="M4 7h16"/><path d="M7 7l-3 7a3 3 0 0 0 6 0z"/><path d="M17 7l-3 7a3 3 0 0 0 6 0z"/></svg></span>
         <span class="badge">كتاب واحد</span><h2>الفقه وأصوله</h2><p class="en">Fiqh &amp; Usul al-Fiqh</p>
       </div>
-      <div class="card-body"><p>مدخل إلى الشريعة والفقه والقانون وتاريخ التشريع.</p><ul class="tags"><li>كتب أكاديمية</li><li>المدخل إلى الفقه الإسلامي</li></ul><span class="go">تصفح كتب العلم <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div>
-    </a>
-    <a class="card reveal bronze" href="/mantiq.html">
+      <div class="card-body"><p>مدخل إلى الشريعة والفقه والقانون وتاريخ التشريع.</p><ul class="tags"><li>كتب أكاديمية</li><li><a href="/fiqh/MadkhalFiqhAQU.html">المدخل إلى الفقه الإسلامي</a></li></ul><a class="go" href="/fiqh.html">تصفح كتب العلم <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></div>
+    </article>
+    <article class="card reveal bronze">
       <div class="card-top">
         <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h9a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H8l-4 3z"/><path d="M15 9h3a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-1v3l-4-3h-1"/></svg></span>
         <span class="badge">كتابان</span><h2>المنطق والمناظرة</h2><p class="en">Logic &amp; Debate</p>
       </div>
-      <div class="card-body"><p>آداب البحث والمناظرة في الرسالة الشريفية، والطبعيات في هداية الحكمة.</p><ul class="tags"><li>كتب تراثية</li><li>المناظرة الرشيدية</li><li>هداية الحكمة</li></ul><span class="go">تصفح كتب العلم <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div>
-    </a>
+      <div class="card-body"><p>آداب البحث والمناظرة في الرسالة الشريفية، والطبعيات في هداية الحكمة.</p><ul class="tags"><li>كتب تراثية</li><li><a href="/mantiq/MunazaraRashidiyaAQU.html">المناظرة الرشيدية</a></li><li><a href="/mantiq/HidayatHikmaAQU.html">هداية الحكمة</a></li></ul><a class="go" href="/mantiq.html">تصفح كتب العلم <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></div>
+    </article>
   </div>
   <section class="about reveal" id="about">
     <h3>عن المنصة</h3>

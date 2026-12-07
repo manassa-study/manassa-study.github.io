@@ -51,8 +51,21 @@ function bookMetric(value,label){
  var caption=document.createElement("span");caption.textContent=label;
  box.appendChild(n);box.appendChild(caption);return box;
 }
+function renderRecentBook(byCourse){
+ var recentBook=null,recentTime=-Infinity;
+ BOOKS.forEach(function(book){
+  var row=byCourse[book.key];
+  var savedAt=row&&row.updated_at?Date.parse(row.updated_at):NaN;
+  if(savedAt>recentTime){recentBook=book;recentTime=savedAt}
+ });
+ $("recent-book").hidden=!recentBook;
+ $("recent-book-name").textContent=recentBook?recentBook.title:"";
+ var link=$("recent-book-link");
+ if(recentBook){link.href=recentBook.href}else{link.removeAttribute("href")}
+}
 function render(rows){
  var byCourse={};(rows||[]).forEach(function(row){if(row&&typeof row.course==="string")byCourse[row.course]=row});
+ renderRecentBook(byCourse);
  var totals={done:0,mastered:0,attempts:0,correct:0,answers:0};
  var grid=$("book-grid"),summary=$("summary-grid");grid.textContent="";summary.textContent="";
  BOOKS.forEach(function(book){
@@ -68,7 +81,7 @@ function render(rows){
   card.appendChild(stats);
   var foot=document.createElement("div");foot.className="book-foot";
   var accuracy=document.createElement("span");accuracy.textContent=quiz.accuracy===null?"لا تتوفر نتيجة محفوظة":"دقة الإجابات: "+number(quiz.accuracy)+"٪";
-  var link=document.createElement("a");link.className="book-link";link.href=book.href;link.textContent="تابع المذاكرة ←";
+  var link=document.createElement("a");link.className="book-link";link.href=book.href;link.textContent="افتح الكتاب ←";
   foot.appendChild(accuracy);foot.appendChild(link);card.appendChild(foot);grid.appendChild(card);
  });
  var accuracy=totals.answers?Math.round(totals.correct/totals.answers*100):null;
@@ -95,7 +108,7 @@ function loadProgress(user,key,generation){
  $("account-email").textContent=user.email||"";
  authBox.textContent="سيُعرض هنا التقدم المتزامن المحفوظ في حسابك.";
  message("جارٍ تحميل تقدمك…",false);
- client.from("progress").select("course,state").eq("user_id",user.id).in("course",BOOKS.map(function(book){return book.key}))
+ client.from("progress").select("course,state,updated_at").eq("user_id",user.id).in("course",BOOKS.map(function(book){return book.key}))
  .then(function(result){
    if(activeRequest!==request||generation!==sessionGeneration||currentSessionKey!==key||!currentUser||currentUser.id!==user.id)return;
    activeRequest=null;

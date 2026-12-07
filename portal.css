@@ -9,3 +9,6 @@
 @media(max-width:760px){.portal-auth{align-items:stretch;flex-direction:column}.auth-actions{flex-direction:column}.email-form{min-width:0;width:100%}.summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.section-heading{align-items:flex-start;flex-direction:column}.book-grid{grid-template-columns:1fr}.portal-footer{flex-direction:column;gap:8px}}
 @media(max-width:420px){.portal-main{padding-inline:14px}.portal-hero{padding-top:32px}.email-row{align-items:stretch;flex-direction:column}.email-row .button{width:100%}.book-card .book-stats{gap:5px}.book-stat{padding:8px 5px}.metric{padding:14px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.portal-resume{margin-top:24px}
+.portal-resume h2,.portal-resume p{margin:0}
+.portal-resume h2{color:var(--heading);font:700 22px/1.5 var(--head)}
