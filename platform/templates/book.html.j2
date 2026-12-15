@@ -8,7 +8,8 @@
 .blk.k-matn{background:var(--surface-2);border-inline-start:5px solid var(--accent)}
 .blk.k-matn .ktag{background:var(--accent);color:var(--accent-ink)}
 .blk.k-matn .blk-b p{font-family:var(--f-read);font-size:1em;line-height:2.1}
-.blk.k-matn .blk-b p .cite{color:inherit;font-weight:inherit}
+.blk.k-matn .blk-b p .cite{color:inherit;font-weight:inherit}{% if features.matn_quotes %}
+.blk.k-matn .blk-b p .cite{color:var(--accent);font-weight:700}{% endif %}
 .blk.k-radd{background:var(--k-radd-soft);border:1px solid color-mix(in srgb,var(--k-radd) 35%,transparent);border-inline-start:5px solid var(--k-radd)}
 .blk.k-radd h3{color:var(--k-radd)}
 .blk.k-radd .ktag{background:var(--k-radd);color:#fff}
@@ -81,7 +82,10 @@ abbr.rmz.r-q{color:#8a5a00;background:rgba(240,201,107,.28)}
       </section>
       <section><b>ملخصات PDF</b><a href="/Tafseer/summary.html?c=manahij">مناهج المفسرين</a><a href="/Tafseer/summary.html?c=usool">أصول كتابة البحث العلمي</a></section>
 {% if book.output != "hadith/TakhreejAsaneedAQU.html" %}      <section><b>الحديث وعلومه</b><a href="/hadith/TakhreejAsaneedAQU.html">التخريج ودراسة الأسانيد</a></section>{% endif %}
-{% if book.output != "fiqh/MadkhalFiqhAQU.html" %}      <section><b>الفقه وأصوله</b><a href="/fiqh/MadkhalFiqhAQU.html">المدخل إلى الفقه الإسلامي</a></section>{% endif %}
+      <section><b>الفقه وأصوله</b>
+{% if book.output != "fiqh/MadkhalFiqhAQU.html" %}        <a href="/fiqh/MadkhalFiqhAQU.html">المدخل إلى الفقه الإسلامي</a>{% endif %}
+{% if book.output != "fiqh/Hidaya1AQU.html" %}        <a href="/fiqh/Hidaya1AQU.html">الهداية: الطهارات والصلاة</a>{% endif %}
+      </section>
       <section><b>المنطق والمناظرة</b>
 {% if book.output != "mantiq/MunazaraRashidiyaAQU.html" %}        <a href="/mantiq/MunazaraRashidiyaAQU.html">المناظرة الرشيدية</a>{% endif %}
 {% if book.output != "mantiq/HidayatHikmaAQU.html" %}        <a href="/mantiq/HidayatHikmaAQU.html">هداية الحكمة</a>{% endif %}

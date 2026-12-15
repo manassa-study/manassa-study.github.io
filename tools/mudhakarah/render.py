@@ -134,7 +134,7 @@ def template_files(repo_root):
 # block the others lack).
 FEATURES = ("dedication_card", "item_topics", "example_ayah_plain", "author_first_segment",
             "fold_examples", "author_institution", "book_drill", "block_kinds",
-            "book_parts", "ref_symbols")
+            "book_parts", "ref_symbols", "matn_quotes")
 
 
 def page_features(book):
@@ -150,7 +150,8 @@ def page_features(book):
             "book_drill": "DRILL" in (book.get("content", {}).get("extras") or []),
             "block_kinds": bool((book.get("features") or {}).get("block_kinds")),
             "book_parts": bool((book.get("features") or {}).get("book_parts")),
-            "ref_symbols": bool((book.get("features") or {}).get("ref_symbols"))}
+            "ref_symbols": bool((book.get("features") or {}).get("ref_symbols")),
+            "matn_quotes": bool((book.get("features") or {}).get("matn_quotes"))}
 
 
 def render(repo_root, book, site, model, where="renderer"):

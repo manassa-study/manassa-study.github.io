@@ -182,6 +182,7 @@ BOOK_FIELDS = {
         "block_kinds": F("bool", required=False),
         "book_parts": F("bool", required=False),
         "ref_symbols": F("bool", required=False),
+        "matn_quotes": F("bool", required=False),
         "step2": F("list", required=False, items=F("str", check=_step2_id)),
     }),
     "quran_check": F("dict", required=False, fields={

@@ -8,6 +8,7 @@ READERS = (
     "Tafseer/TareekhTafseerAQU.html",
     "hadith/TakhreejAsaneedAQU.html",
     "fiqh/MadkhalFiqhAQU.html",
+    "fiqh/Hidaya1AQU.html",
     "mantiq/MunazaraRashidiyaAQU.html",
 )
 
@@ -138,6 +139,7 @@ def test_student_portal_is_linked_and_reads_existing_progress_only():
     assert 'item.c' in script and 'item.n' in script
     for key, route in (
         ("madkhal-fiqh-v1", "/fiqh/MadkhalFiqhAQU.html"),
+        ("hidaya-1-v1", "/fiqh/Hidaya1AQU.html"),
         ("munazara-rashidiya-v1", "/mantiq/MunazaraRashidiyaAQU.html"),
         ("tafsir-muqaran-v1", "/Tafseer/TafseerMaqaranAQU.html"),
         ("takhreej-asaneed-v1", "/hadith/TakhreejAsaneedAQU.html"),
