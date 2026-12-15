@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "slug": "hidaya-1",
+  "title": "الهداية شرح بداية المبتدي",
+  "output": "fiqh/Hidaya1AQU.html",
+  "og_image": "fiqh/og-hidaya.jpg",
+  "description": "«الهداية شرح بداية المبتدي» للمرغيناني، الجزء الأول: كتاب الطهارات وكتاب الصلاة إلى باب الإمامة. نص الهداية مع تمييز عبارة المتن، وشرح مبسّط تحت كل قطعة، مع جداول وخرائط وبطاقات واختبارات، على منصة المذاكرة.",
+  "storage_key": "hidaya-1-v1",
+  "welcome_session_key": "hidaya-wel",
+  "brand_mark": "هـ",
+  "page_range": "ص ٥ - ٥٩",
+  "structure_summary": "مدخل وكتابان · سبعة وثلاثون درساً · ",
+  "content": {
+    "loader": "python",
+    "files": ["matn.py", "h1.py", "h2.py", "h3.py", "h4.py", "h5.py", "h6.py", "h7.py", "h8.py", "h9.py"],
+    "symbols": {
+      "meta": "META",
+      "cards": "FC",
+      "questions": "QRAW",
+      "examples": "EX",
+      "tables": "TB",
+      "maps": "MM",
+      "capsules": "CAPS"
+    },
+    "chapters": [
+      {"symbol": "CH1", "quiz_name": "المدخل"},
+      {"symbol": "CH2", "quiz_name": "الوضوء والغسل"},
+      {"symbol": "CH3", "quiz_name": "المياه والآبار والأسآر"},
+      {"symbol": "CH4", "quiz_name": "التيمم والمسح"},
+      {"symbol": "CH5", "quiz_name": "الحيض والأنجاس"},
+      {"symbol": "CH6", "quiz_name": "المواقيت والأذان والشروط"},
+      {"symbol": "CH7", "quiz_name": "صفة الصلاة"},
+      {"symbol": "CH8", "quiz_name": "القراءة والإمامة"}
+    ],
+    "extras": []
+  },
+  "quiz": {"shuffle": "sequential", "seed": 1447},
+  "labels": {
+    "examples_title": "الأدلة من الكتاب والسنة",
+    "examples_short": "الأدلة",
+    "examples_count_noun": "دليلاً",
+    "examples_in_lesson": "أدلة هذا الدرس",
+    "review_subtitle": "الأحكام والأدلة والخلاف والمقادير في مكان واحد"
+  },
+  "welcome": {
+    "aim": "التفقه في أحكام الطهارة والصلاة على مذهب الإمام أبي حنيفة بأدلتها",
+    "study_line": "قراءة الدروس بالترتيب: نص الهداية قطعة قطعة، وتحت كل قطعة شرحها، ثم أسئلة الدرس"
+  },
+  "search": {
+    "placeholder": "ابحث: الماء المستعمل، التيمم، الشفق، التحريمة، الإمامة...",
+    "suggestions": ["فرائض الوضوء", "نواقض الوضوء", "الماء المستعمل", "الأسآر", "التيمم", "الحيض", "المواقيت", "الأذان", "صفة الصلاة", "الإمامة"]
+  },
+  "theme": {
+    "light": {
+      "accent": "#1d6b45",
+      "accent_ink": "#ffffff",
+      "accent_soft": "#dff0e6",
+      "hero_1": "#0c3321",
+      "hero_2": "#1d6b45",
+      "paper": "#f2f6f3",
+      "surface": "#ffffff",
+      "surface_2": "#e3ede7",
+      "line": "#cbdcd1"
+    },
+    "dark": {
+      "accent": "#7fd4a3",
+      "accent_ink": "#07261a",
+      "accent_soft": "#143426",
+      "hero_1": "#061a11",
+      "hero_2": "#0f4029",
+      "paper": "#0c120f",
+      "surface": "#141c18",
+      "surface_2": "#1b2721",
+      "line": "#2c3d34"
+    },
+    "browser_theme_color": "#0c3321"
+  },
+  "features": {"block_kinds": true, "book_parts": true, "matn_quotes": true}
+}

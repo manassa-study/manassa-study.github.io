@@ -12,6 +12,7 @@ READERS = (
     "Tafseer/TareekhTafseerAQU.html",
     "hadith/TakhreejAsaneedAQU.html",
     "fiqh/MadkhalFiqhAQU.html",
+    "fiqh/Hidaya1AQU.html",
     "mantiq/MunazaraRashidiyaAQU.html",
     "mantiq/HidayatHikmaAQU.html",
     "Tafseer/TafseerMaqaranAQU.html",
