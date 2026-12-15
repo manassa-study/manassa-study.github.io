@@ -23,20 +23,34 @@
 - **`features.matn_quotes`:** inside a `matn` block, «…» (the Bidaya matn) is shown bold in the accent
   colour; elsewhere matn blocks keep the default. The feature is off for every other book.
 
-## Known gaps in the source
+## Known gaps in the source, and the second edition
 
-- The start of «باب المسح على الخفين» is missing between ص ٣٠ and ص ٣١ (the text resumes at
-  «من الأصابع استحباب…»). Lesson t17 says so; nothing was supplied from elsewhere.
-- Typos kept as they are in the source and noted in the explanation: «ولا يجوز المسح على الجبائر»
-  (the reasoning that follows requires جواز), «إلى ما لأن من الأنف», «فيه فيه رجال».
-- The introduction gives two meanings for «في الكتاب» (ص ٦: القدوري; ص ١١: الجامع الصغير); t2 shows both.
+A second upload, «الهداية شرح بداية المبتدي مع شرح العلامة عبد الحي اللكنوي - الجزء 01.docx»
+(sha256 `9dbef2b17ed97695f73adc91f04b0ca5274ac1f7d6d6b5d46e7461c56dbc7aca`; إدارة القرآن والعلوم الإسلامية، كراتشي ١٤١٧هـ, an OCR of the printed edition with Laknawi's
+introduction and about 2,000 «قوله» glosses), is used for three things only:
+
+- **The missing start of «باب المسح على الخفين»** (between ص ٣٠ and ص ٣١ of the first file). t17 gives
+  it as a separate `matn` block, labelled as coming from the Karachi edition, pp. ١٩٠ - ١٩٥. The OCR
+  mixes note numbers into the text, so the passage was cleaned by hand and checked word by word. That
+  edition does not mark the Bidaya matn, so this block alone has no «».
+- **Three typos fixed** in `source/extract_matn.py` FIXUPS, each with its Karachi page:
+  «ولا يجوز المسح على الجبائر» → «ويجوز…» (p. ٢٠٣), «ما لأن من الأنف» → «ما لان…» (p. ١١٣),
+  «وبطنهاه» → «وبطنها» (p. ٢٩٢).
+- **«حاشية اللكنوي» boxes** (`content/hashiya.py`, block kind `hashiya`, behind `features.hashiya`):
+  short notes chosen from the glosses at hard places, about 2 to 5 per lesson, each with its page in
+  the Karachi edition («الحاشية ص N») and the source the gloss names (العناية، النهاية، فتح القدير…).
+  Boxes titled «لماذا…» or «خريطة…» go right after the lesson aim and explain why a chapter comes
+  where it does; the rest go at the end of the lesson.
+
+The introduction gives two meanings for «في الكتاب» (ص ٦: القدوري; ص ١١: الجامع الصغير); t2 shows both,
+with Laknawi's note that the commentators use it for each.
 
 ## Content files
 
 `matn.py` (generated text), `h1.py` (helpers, المدخل, الوضوء والغسل), `h2.py` (المياه، الآبار، الأسآر،
 التيمم، المسح), `h3.py` (الحيض، الأنجاس، الاستنجاء), `h4.py` (المواقيت، الأذان، الشروط), `h5.py` (صفة
 الصلاة، القراءة، الإمامة), `h6.py` (META, evidence, tables, maps, capsules), `h7.py` (cards),
-`h8.py` (questions), `h9.py` (coverage check and digits).
+`h8.py` (questions), `hashiya.py` (Laknawi boxes), `h9.py` (coverage check and digits).
 
 Each lesson: «المقصود من الدرس», then the Hidaya text piece by piece (`matn`), each followed by a
 plain explanation (`step`) built only from what the author says in that place, then tables and a
