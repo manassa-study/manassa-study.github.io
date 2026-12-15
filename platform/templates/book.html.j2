@@ -9,7 +9,10 @@
 .blk.k-matn .ktag{background:var(--accent);color:var(--accent-ink)}
 .blk.k-matn .blk-b p{font-family:var(--f-read);font-size:1em;line-height:2.1}
 .blk.k-matn .blk-b p .cite{color:inherit;font-weight:inherit}{% if features.matn_quotes %}
-.blk.k-matn .blk-b p .cite{color:var(--accent);font-weight:700}{% endif %}
+.blk.k-matn .blk-b p .cite{color:var(--accent);font-weight:700}{% endif %}{% if features.hashiya %}
+.blk.k-hashiya{border-radius:12px;padding:10px 18px;margin-block:10px;border:1px solid var(--gold-line);border-inline-start:5px solid var(--gold);background:var(--gold-soft)}
+.blk.k-hashiya h3{color:var(--ink)}
+.blk.k-hashiya .ktag{background:var(--gold);color:var(--gold-soft)}{% endif %}
 .blk.k-radd{background:var(--k-radd-soft);border:1px solid color-mix(in srgb,var(--k-radd) 35%,transparent);border-inline-start:5px solid var(--k-radd)}
 .blk.k-radd h3{color:var(--k-radd)}
 .blk.k-radd .ktag{background:var(--k-radd);color:#fff}

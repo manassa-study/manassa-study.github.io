@@ -12,7 +12,7 @@
   "structure_summary": "مدخل وكتابان · سبعة وثلاثون درساً · ",
   "content": {
     "loader": "python",
-    "files": ["matn.py", "h1.py", "h2.py", "h3.py", "h4.py", "h5.py", "h6.py", "h7.py", "h8.py", "h9.py"],
+    "files": ["matn.py", "h1.py", "h2.py", "h3.py", "h4.py", "h5.py", "hashiya.py", "h6.py", "h7.py", "h8.py", "h9.py"],
     "symbols": {
       "meta": "META",
       "cards": "FC",
@@ -75,5 +75,5 @@
     },
     "browser_theme_color": "#0c3321"
   },
-  "features": {"block_kinds": true, "book_parts": true, "matn_quotes": true}
+  "features": {"block_kinds": true, "book_parts": true, "matn_quotes": true, "hashiya": true}
 }
