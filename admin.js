@@ -9,7 +9,8 @@ var COURSES=[
  {key:"takhreej-asaneed-v1",title:"التخريج ودراسة الأسانيد",topic_total:29,card_total:163},
  {key:"tareekh-tafseer-v1",title:"دراسة تاريخ التفسير",topic_total:43,card_total:179},
  {key:"tajweed-3-v1",title:"التلاوة والحفظ والتجويد ٣",topic_total:22,card_total:118},
- {key:"hidayat-hikma-v1",title:"هداية الحكمة",topic_total:22,card_total:163}
+ {key:"hidayat-hikma-v1",title:"هداية الحكمة",topic_total:22,card_total:163},
+ {key:"hidaya-1-v1",title:"الهداية: الطهارات والصلاة",topic_total:37,card_total:122}
 ];
 var $=function(id){return document.getElementById(id)};
 var status=$("admin-status"),auth=$("admin-auth"),dashboard=$("admin-dashboard");
