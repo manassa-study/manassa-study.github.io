@@ -230,3 +230,18 @@ for _tid, _blocks in _HASHIYA.items():
             _IDX[_tid]["blocks"].insert(1, _b)
         else:
             _IDX[_tid]["blocks"].append(_b)
+
+# خطة كل درس: ترقيم قطع النص، وإضافة سطر «خطة الدرس» إلى «المقصود من الدرس» يسرد القطع بترتيبها،
+# ليرى الطالب الدرس كله قبل أن يبدأ.
+_ORD = "١٢٣٤٥٦٧٨٩"
+for _t in _IDX.values():
+    _plan = []
+    for _b in _t["blocks"]:
+        if _b.get("kind") == "matn":
+            _n = len(_plan)
+            _b["label"] = "%s. %s" % (_ORD[_n] if _n < 9 else _n + 1, _b["label"])
+            _m = re.search(r"\((طبعة كراتشي )?ص [\d ،-]+\)$", _b["text"])
+            _plan.append(_b["label"] + (" " + _m.group(0) if _m else ""))
+    _aim = _t["blocks"][0]
+    if _plan and _aim.get("label") == "المقصود من الدرس" and len(_plan) > 1:
+        _aim["list"] = _aim["list"] + ["خطة الدرس: " + "، ثم ".join(_plan) + "."]
