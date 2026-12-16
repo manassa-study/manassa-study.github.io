@@ -75,5 +75,6 @@
     },
     "browser_theme_color": "#2e2206"
   },
-  "features": {"block_kinds": true, "book_parts": true, "hashiya": true}
+  "dedication": {"teacher": "الشيخ علي أحمد المدني", "taught": "هذا الكتاب"},
+  "features": {"dedication_card": true, "block_kinds": true, "book_parts": true, "hashiya": true}
 }
