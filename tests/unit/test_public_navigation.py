@@ -4,7 +4,7 @@ from pathlib import Path
 import re
 
 REPO = Path(__file__).resolve().parents[2]
-PUBLIC_PAGES = ("index.html", "fiqh.html", "hadith.html", "mantiq.html", "Tafseer/index.html")
+PUBLIC_PAGES = ("index.html", "fiqh.html", "hadith.html", "mantiq.html", "tazkiya.html", "Tafseer/index.html")
 NAV_LINKS = {
     "/#home", "/#about", "/#books", "/#team", "/#join", "/portal.html",
 }
@@ -18,6 +18,7 @@ READERS = (
     "Tafseer/TafseerMaqaranAQU.html",
     "Tafseer/Tajweed3AQU.html",
     "Tafseer/Baydawi1AQU.html",
+    "tazkiya/Minhaj1AQU.html",
 )
 
 
@@ -48,7 +49,7 @@ def test_home_links_resolve_to_catalogue_about_team_join_and_portal():
     parser = IdParser()
     parser.feed(text)
     assert {"home", "about", "books", "team", "join", "portal"} <= parser.ids
-    for href in ("/mantiq.html", "/Tafseer/", "/hadith.html", "/fiqh.html"):
+    for href in ("/mantiq.html", "/Tafseer/", "/hadith.html", "/fiqh.html", "/tazkiya.html"):
         assert href in text
     assert (REPO / "Tafseer" / "index.html").is_file()
 
@@ -75,6 +76,7 @@ def test_homepage_browses_by_subject_and_keeps_categories_subject_specific():
         ("الحديث وعلومه", "/hadith.html"),
         ("الفقه وأصوله", "/fiqh.html"),
         ("المنطق والمناظرة", "/mantiq.html"),
+        ("التزكية والسلوك", "/tazkiya.html"),
     )
     for subject, href in subjects:
         assert subject in text
@@ -90,7 +92,7 @@ def test_homepage_primary_browse_group_is_subjects():
     text = (REPO / "index.html").read_text(encoding="utf-8")
     subject_group = text.split('<p class="section-label" id="books" tabindex="-1">', 1)[1].split('  <section class="about reveal"', 1)[0]
     assert "تصفح حسب العلم" in subject_group
-    assert subject_group.count('class="card reveal') == 4
+    assert subject_group.count('class="card reveal') == 5
 
 
 def test_readers_link_brand_home_and_offer_other_existing_books():

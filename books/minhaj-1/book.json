@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "slug": "minhaj-1",
+  "title": "منهاج العابدين إلى جنة رب العالمين",
+  "output": "tazkiya/Minhaj1AQU.html",
+  "og_image": "tazkiya/og-minhaj.jpg",
+  "description": "«منهاج العابدين إلى جنة رب العالمين» للإمام الغزالي، الجزء الأول: خطبة الكتاب وترتيب العقبات السبع، وعقبة العلم، وعقبة التوبة. متن الغزالي قطعة قطعة، وتحت كل قطعة شرح مبسّط، مع تخريج الأحاديث، وجداول وخرائط وبطاقات واختبارات، على منصة المذاكرة.",
+  "storage_key": "minhaj-1-v1",
+  "welcome_session_key": "minhaj-wel",
+  "brand_mark": "م",
+  "page_range": "ص ٧ - ٦٤",
+  "structure_summary": "المدخل والخطبة وعقبتا العلم والتوبة · واحد وعشرون درساً · ",
+  "content": {
+    "loader": "python",
+    "files": ["matn.py", "m1.py", "m2.py", "m3.py", "m6.py", "m7.py", "m8.py", "m9.py"],
+    "symbols": {
+      "meta": "META",
+      "cards": "FC",
+      "questions": "QRAW",
+      "examples": "EX",
+      "tables": "TB",
+      "maps": "MM",
+      "capsules": "CAPS"
+    },
+    "chapters": [
+      {"symbol": "CH1", "quiz_name": "المدخل"},
+      {"symbol": "CH2", "quiz_name": "الخطبة والعقبات"},
+      {"symbol": "CH3", "quiz_name": "عقبة العلم"},
+      {"symbol": "CH4", "quiz_name": "عقبة التوبة"}
+    ],
+    "extras": []
+  },
+  "quiz": {"shuffle": "sequential", "seed": 1449},
+  "labels": {
+    "examples_title": "الشواهد من القرآن والسنة",
+    "examples_short": "الشواهد",
+    "examples_count_noun": "شاهداً",
+    "examples_in_lesson": "شواهد هذا الدرس",
+    "review_subtitle": "العقبات والعلم والتوبة والشواهد في مكان واحد"
+  },
+  "welcome": {
+    "aim": "سلوك طريق العبادة على بصيرة مع الإمام الغزالي: معرفة عقباته، ثم قطع عقبة العلم وعقبة التوبة",
+    "study_line": "قراءة الدروس بالترتيب: متن الغزالي قطعة قطعة، وتحت كل قطعة شرحها، ثم الجداول وأسئلة الدرس"
+  },
+  "search": {
+    "placeholder": "ابحث: العقبات، العلم، الخشية، علم السر، التوبة، الندم، المظالم، الإخلاص...",
+    "suggestions": ["العقبات", "العوائق", "طلب العلم", "الخشية", "علم السر", "فرض كفاية", "التوبة", "الندم", "المظالم", "دعاء الشدة"]
+  },
+  "theme": {
+    "light": {
+      "accent": "#1d6b50",
+      "accent_ink": "#ffffff",
+      "accent_soft": "#dcefe6",
+      "hero_1": "#0a2e22",
+      "hero_2": "#1d6b50",
+      "paper": "#f3f7f4",
+      "surface": "#ffffff",
+      "surface_2": "#e3ede7",
+      "line": "#c5dacd"
+    },
+    "dark": {
+      "accent": "#7fd4ad",
+      "accent_ink": "#05251a",
+      "accent_soft": "#12312a",
+      "hero_1": "#06150f",
+      "hero_2": "#0f3d2d",
+      "paper": "#0b1210",
+      "surface": "#121b18",
+      "surface_2": "#18241f",
+      "line": "#27382f"
+    },
+    "browser_theme_color": "#0a2e22"
+  },
+  "features": {"block_kinds": true, "book_parts": true}
+}
