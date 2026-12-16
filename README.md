@@ -23,6 +23,7 @@
 | **دراسة تاريخ التفسير** | نشأة التفسير ومراحله وأشهر المفسرين ومصنفاتهم | [**ابدأ المذاكرة ←**](https://manassa-study.github.io/Tafseer/TareekhTafseerAQU.html) |
 | **دراسة التفسير المقارن** | مناهج المفسرين، أسباب اختلافهم، وطرق الترجيح بين أقوالهم | [**ابدأ المذاكرة ←**](https://manassa-study.github.io/Tafseer/TafseerMaqaranAQU.html) |
 | **التلاوة والحفظ والتجويد ٣** | علاقات الحروف والإدغام، والوقف والابتداء، وهمزة الوصل، والرسم والضبط | [**ابدأ المذاكرة ←**](https://manassa-study.github.io/Tafseer/Tajweed3AQU.html) |
+| **أنوار التنزيل وأسرار التأويل** (تفسير البيضاوي) | الخطبة والفاتحة والبقرة إلى الآية ٣٠: نص التفسير وشرح مبسّط تحت كل قطعة، مع مباحث حاشية «مقصود الناوي» | [**ابدأ المذاكرة ←**](https://manassa-study.github.io/Tafseer/Baydawi1AQU.html) |
 | **ملخص: مناهج المفسرين** (PDF) | زبدة المساق في خرائط ذهنية وجداول | [**اقرأ الملخص ←**](https://manassa-study.github.io/Tafseer/summary.html?c=manahij) |
 | **ملخص: أصول كتابة البحث العلمي** (PDF) | مراحل البحث وتحقيق المخطوطات في خرائط ذهنية، مع بنك أسئلة | [**اقرأ الملخص ←**](https://manassa-study.github.io/Tafseer/summary.html?c=usool) |
 

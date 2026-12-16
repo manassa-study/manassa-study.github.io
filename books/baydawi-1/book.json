@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "slug": "baydawi-1",
+  "title": "أنوار التنزيل وأسرار التأويل (تفسير البيضاوي)",
+  "output": "Tafseer/Baydawi1AQU.html",
+  "og_image": "Tafseer/og-baydawi.jpg",
+  "description": "«أنوار التنزيل وأسرار التأويل» للقاضي البيضاوي: الخطبة، وسورة الفاتحة، وسورة البقرة إلى الآية ٣٠. نص البيضاوي قطعة قطعة، وتحت كل قطعة شرح مبسّط، مع نقول من حاشية «مقصود الناوي»، وجداول وخرائط وبطاقات واختبارات، على منصة المذاكرة.",
+  "storage_key": "baydawi-1-v1",
+  "welcome_session_key": "baydawi-wel",
+  "brand_mark": "ب",
+  "page_range": "ص ٥ - ٦٩",
+  "structure_summary": "مدخل والفاتحة والبقرة ١ - ٣٠ · واحد وأربعون درساً · ",
+  "content": {
+    "loader": "python",
+    "files": ["matn.py", "b1.py", "b2.py", "b3.py", "b4.py", "b5.py", "b6.py", "b7.py", "b8.py", "bh.py", "b9.py"],
+    "symbols": {
+      "meta": "META",
+      "cards": "FC",
+      "questions": "QRAW",
+      "examples": "EX",
+      "tables": "TB",
+      "maps": "MM",
+      "capsules": "CAPS"
+    },
+    "chapters": [
+      {"symbol": "CH1", "quiz_name": "المدخل"},
+      {"symbol": "CH2", "quiz_name": "سورة الفاتحة"},
+      {"symbol": "CH3", "quiz_name": "البقرة ١ - ٥"},
+      {"symbol": "CH4", "quiz_name": "البقرة ٦ - ١٦"},
+      {"symbol": "CH5", "quiz_name": "البقرة ١٧ - ٢٠"},
+      {"symbol": "CH6", "quiz_name": "البقرة ٢١ - ٢٥"},
+      {"symbol": "CH7", "quiz_name": "البقرة ٢٦ - ٣٠"}
+    ],
+    "extras": []
+  },
+  "quiz": {"shuffle": "sequential", "seed": 1448},
+  "labels": {
+    "examples_title": "الشواهد من القرآن والسنة",
+    "examples_short": "الشواهد",
+    "examples_count_noun": "شاهداً",
+    "examples_in_lesson": "شواهد هذا الدرس",
+    "review_subtitle": "المعاني والإعراب والعقيدة والشواهد في مكان واحد",
+    "hashiya_tag": "حاشية مقصود الناوي"
+  },
+  "welcome": {
+    "aim": "فهم كلام الله بقراءة تفسير القاضي البيضاوي: إعرابه ومعانيه ونكته، مع مذهب أهل السنة",
+    "study_line": "قراءة الدروس بالترتيب: نص البيضاوي قطعة قطعة، وتحت كل قطعة شرحها، ثم الحاشية وأسئلة الدرس"
+  },
+  "search": {
+    "placeholder": "ابحث: البسملة، الحمد، الهداية، الم، التقوى، الختم، المنافقين، الخليفة...",
+    "suggestions": ["البسملة", "الحمد", "إياك نعبد", "الهداية", "الحروف المقطعة", "التقوى", "الإيمان", "الختم", "المثل", "الخليفة"]
+  },
+  "theme": {
+    "light": {
+      "accent": "#7a5a12",
+      "accent_ink": "#ffffff",
+      "accent_soft": "#f3ead3",
+      "hero_1": "#2e2206",
+      "hero_2": "#7a5a12",
+      "paper": "#f7f4ec",
+      "surface": "#ffffff",
+      "surface_2": "#ede6d4",
+      "line": "#dccfae"
+    },
+    "dark": {
+      "accent": "#e6c36a",
+      "accent_ink": "#261b03",
+      "accent_soft": "#33280f",
+      "hero_1": "#171003",
+      "hero_2": "#4a3810",
+      "paper": "#11100b",
+      "surface": "#1a1812",
+      "surface_2": "#232017",
+      "line": "#3b3524"
+    },
+    "browser_theme_color": "#2e2206"
+  },
+  "features": {"block_kinds": true, "book_parts": true, "hashiya": true}
+}

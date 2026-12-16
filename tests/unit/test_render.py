@@ -94,6 +94,9 @@ def test_feature_blocks_follow_the_book():
     assert page_features(hidaya)["matn_quotes"] is True
     assert page_features(hidaya)["hashiya"] is True
     assert page_features(hidaya)["block_kinds"] is True
+    baydawi = json.loads((REPO / "books" / "baydawi-1" / "book.json").read_text(encoding="utf-8"))
+    assert page_features(baydawi)["hashiya"] is True
+    assert page_features(baydawi)["matn_quotes"] is False
 
 
 def test_app_config_holds_exactly_the_listed_words():
@@ -132,3 +135,11 @@ def test_app_config_refuses_bad_values(change):
     change(book)
     with pytest.raises(RenderRefused):
         app_config(book)
+
+
+def test_hashiya_tag_label_is_per_book():
+    """The hashiya block's tag comes from labels.hashiya_tag, defaulting to the Hidaya's Laknawi."""
+    baydawi = (REPO / "Tafseer" / "Baydawi1AQU.html").read_text(encoding="utf-8")
+    hidaya = (REPO / "fiqh" / "Hidaya1AQU.html").read_text(encoding="utf-8")
+    assert "حاشية مقصود الناوي" in baydawi and "حاشية اللكنوي" not in baydawi
+    assert "حاشية اللكنوي" in hidaya

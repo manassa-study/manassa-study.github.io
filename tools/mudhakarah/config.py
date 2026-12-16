@@ -166,6 +166,7 @@ BOOK_FIELDS = {
         "examples_in_lesson": F("str"), "review_subtitle": F("str"),
         "tables_count_suffix": F("str", required=False),
         "disclosure_label": F("str", required=False),
+        "hashiya_tag": F("str", required=False),
     }),
     "welcome": F("dict", fields={"aim": F("str"), "study_line": F("str")}),
     "search": F("dict", fields={"placeholder": F("str"),
