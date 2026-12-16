@@ -10,6 +10,7 @@ READERS = (
     "fiqh/MadkhalFiqhAQU.html",
     "fiqh/Hidaya1AQU.html",
     "Tafseer/Baydawi1AQU.html",
+    "tazkiya/Minhaj1AQU.html",
     "mantiq/MunazaraRashidiyaAQU.html",
 )
 
@@ -121,7 +122,7 @@ def test_student_portal_is_linked_and_reads_existing_progress_only():
 
     nav_pages = (
         "index.html", "about.html", "team.html", "privacy.html",
-        "Tafseer/privacy.html", "fiqh.html", "hadith.html", "mantiq.html",
+        "Tafseer/privacy.html", "fiqh.html", "hadith.html", "mantiq.html", "tazkiya.html",
     )
     for name in nav_pages:
         assert 'href="/portal.html"' in (REPO / name).read_text(encoding="utf-8")
@@ -142,6 +143,7 @@ def test_student_portal_is_linked_and_reads_existing_progress_only():
         ("madkhal-fiqh-v1", "/fiqh/MadkhalFiqhAQU.html"),
         ("hidaya-1-v1", "/fiqh/Hidaya1AQU.html"),
         ("baydawi-1-v1", "/Tafseer/Baydawi1AQU.html"),
+        ("minhaj-1-v1", "/tazkiya/Minhaj1AQU.html"),
         ("munazara-rashidiya-v1", "/mantiq/MunazaraRashidiyaAQU.html"),
         ("tafsir-muqaran-v1", "/Tafseer/TafseerMaqaranAQU.html"),
         ("takhreej-asaneed-v1", "/hadith/TakhreejAsaneedAQU.html"),

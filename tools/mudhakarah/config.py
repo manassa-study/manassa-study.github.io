@@ -14,7 +14,7 @@ SCHEMA_VERSION = 1
 
 # Folders a generated book page may be written to. A platform rule, kept in code
 # so a book cannot widen it (spec section 5, stage 1).
-PUBLISHED_BOOK_FOLDERS = ("fiqh/", "hadith/", "mantiq/", "Tafseer/")
+PUBLISHED_BOOK_FOLDERS = ("fiqh/", "hadith/", "mantiq/", "Tafseer/", "tazkiya/")
 
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 COLOUR_RE = re.compile(r"^#[0-9a-f]{6}$")
