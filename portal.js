@@ -12,7 +12,8 @@ var BOOKS=[
  {key:"tareekh-tafseer-v1",title:"دراسة تاريخ التفسير",href:"/Tafseer/TareekhTafseerAQU.html",topicIds:idsThrough("t",43),cardIds:idsThrough("",179)},
  {key:"tajweed-3-v1",title:"التلاوة والحفظ والتجويد ٣",href:"/Tafseer/Tajweed3AQU.html",topicIds:idsThrough("t",22),cardIds:idsThrough("",118)},
  {key:"hidayat-hikma-v1",title:"هداية الحكمة",href:"/mantiq/HidayatHikmaAQU.html",topicIds:idsThrough("t",22),cardIds:idsThrough("",163)},
- {key:"hidaya-1-v1",title:"الهداية: الطهارات والصلاة",href:"/fiqh/Hidaya1AQU.html",topicIds:idsThrough("t",37),cardIds:idsThrough("",122)}
+ {key:"hidaya-1-v1",title:"الهداية: الطهارات والصلاة",href:"/fiqh/Hidaya1AQU.html",topicIds:idsThrough("t",37),cardIds:idsThrough("",122)},
+ {key:"baydawi-1-v1",title:"تفسير البيضاوي: الفاتحة والبقرة",href:"/Tafseer/Baydawi1AQU.html",topicIds:idsThrough("t",41),cardIds:idsThrough("",103)}
 ];
 var $=function(id){return document.getElementById(id)};
 var client=null,currentUser=null,currentSessionKey=undefined,sessionGeneration=0,activeRequest=null,renderedSessionKey=null,authEventSeen=false;

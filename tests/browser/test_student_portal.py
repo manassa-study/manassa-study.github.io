@@ -144,7 +144,7 @@ def test_old_account_response_cannot_replace_new_account_progress(browser):
 
             resolve_request(page, 1, rows_with_done(7))
             page.wait_for_function("!document.querySelector('#dashboard').hidden")
-            assert page.locator(".book-card").first.locator(".book-stat b").first.inner_text() == "7"
+            assert page.locator("#book-grid .book-card").first.locator(".book-stat b").first.inner_text() == "7"
             assert errors == []
         finally:
             context.close()
@@ -170,7 +170,7 @@ def test_old_token_response_cannot_replace_refreshed_session_progress(browser):
 
             resolve_request(page, 1, rows_with_done(3))
             page.wait_for_function("!document.querySelector('#dashboard').hidden")
-            assert page.locator(".book-card").first.locator(".book-stat b").first.inner_text() == "3"
+            assert page.locator("#book-grid .book-card").first.locator(".book-stat b").first.inner_text() == "3"
             assert errors == []
         finally:
             context.close()
@@ -211,9 +211,9 @@ def test_only_complete_valid_quiz_history_counts_toward_attempts_and_accuracy(br
             }])
             page.wait_for_function("!document.querySelector('#dashboard').hidden")
 
-            metrics = page.locator(".book-card").first.locator(".book-stat b")
+            metrics = page.locator("#book-grid .book-card").first.locator(".book-stat b")
             assert metrics.nth(2).inner_text() == "3"
-            assert "دقة الإجابات: 67٪" in page.locator(".book-card").first.inner_text()
+            assert "دقة الإجابات: 67٪" in page.locator("#book-grid .book-card").first.inner_text()
             summary = page.locator("#summary-grid").inner_text()
             assert "3" in summary
             assert "67٪" in summary
@@ -231,6 +231,7 @@ BOOKS = [
     ("tajweed-3-v1", "t1", "1"),
     ("hidayat-hikma-v1", "t1", "1"),
     ("hidaya-1-v1", "t1", "1"),
+    ("baydawi-1-v1", "t1", "1"),
 ]
 
 
@@ -261,13 +262,13 @@ def test_only_published_topic_and_card_ids_count_for_each_book_and_totals(browse
             resolve_request(page, 0, rows)
             page.wait_for_function("!document.querySelector('#dashboard').hidden")
 
-            for index, card in enumerate(page.locator(".book-card").all()):
+            for index, card in enumerate(page.locator("#book-grid .book-card").all()):
                 stats = card.locator(".book-stat b")
                 assert stats.nth(0).inner_text() == localized(1)
                 assert stats.nth(1).inner_text() == localized(2 if index == 2 else 1)
             summary = page.locator("#summary-grid .metric strong")
-            assert summary.nth(0).inner_text() == localized(8)
-            assert summary.nth(1).inner_text() == localized(9)
+            assert summary.nth(0).inner_text() == localized(9)
+            assert summary.nth(1).inner_text() == localized(10)
             assert errors == []
         finally:
             context.close()
@@ -291,7 +292,7 @@ def test_malformed_root_and_nested_progress_states_count_as_empty(browser):
             resolve_request(page, 0, rows)
             page.wait_for_function("!document.querySelector('#dashboard').hidden")
 
-            for card in page.locator(".book-card").all():
+            for card in page.locator("#book-grid .book-card").all():
                 stats = card.locator(".book-stat b")
                 assert stats.nth(0).inner_text() == localized(0)
                 assert stats.nth(1).inner_text() == localized(0)
@@ -349,6 +350,7 @@ PUBLISHED_READERS = {
     "tajweed-3-v1": "/Tafseer/Tajweed3AQU.html",
     "hidayat-hikma-v1": "/mantiq/HidayatHikmaAQU.html",
     "hidaya-1-v1": "/fiqh/Hidaya1AQU.html",
+    "baydawi-1-v1": "/Tafseer/Baydawi1AQU.html",
 }
 
 

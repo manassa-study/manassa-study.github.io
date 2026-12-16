@@ -17,6 +17,7 @@ READERS = (
     "mantiq/HidayatHikmaAQU.html",
     "Tafseer/TafseerMaqaranAQU.html",
     "Tafseer/Tajweed3AQU.html",
+    "Tafseer/Baydawi1AQU.html",
 )
 
 
@@ -87,7 +88,7 @@ def test_homepage_browses_by_subject_and_keeps_categories_subject_specific():
 
 def test_homepage_primary_browse_group_is_subjects():
     text = (REPO / "index.html").read_text(encoding="utf-8")
-    subject_group = text.split('<p class="section-label" id="books">', 1)[1].split('  <section class="about reveal"', 1)[0]
+    subject_group = text.split('<p class="section-label" id="books" tabindex="-1">', 1)[1].split('  <section class="about reveal"', 1)[0]
     assert "تصفح حسب العلم" in subject_group
     assert subject_group.count('class="card reveal') == 4
 

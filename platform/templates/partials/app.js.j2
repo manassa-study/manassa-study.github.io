@@ -218,7 +218,7 @@ function blockHTML(b,i){
   return h+`</div></details>`;
 }
 {% else -%}{% if features.block_kinds -%}
-const KINDS={matn:"نص المتن",sharh:"",step:"",radd:"الردّ على الفلاسفة"{% if features.hashiya %},hashiya:"حاشية اللكنوي"{% endif %}};
+const KINDS={matn:"نص المتن",sharh:"",step:"",radd:"الردّ على الفلاسفة"{% if features.hashiya %},hashiya:"{{ book.labels.get("hashiya_tag", "حاشية اللكنوي") }}"{% endif %}};
 function tableHTML(tb,inTopic=false){
   return `<section class="cmp${inTopic?" in-topic":""}">${inTopic?"":`<h3>${rich(tb.title||"")}</h3>`}<div style="overflow-x:auto"><table><thead><tr>${tb.headers.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${tb.rows.map(row=>`<tr>${row.map((c,i)=>`<td data-h="${esc(tb.headers[i])}">${rich(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>`;
 }
