@@ -234,7 +234,6 @@ BOOKS = [
     ("baydawi-1-v1", "t1", "1"),
     ("minhaj-1-v1", "t1", "1"),
     ("nur-mubin-1-v1", "t1", "1"),
-    ("nur-mubin-2-v1", "t1", "1"),
 ]
 
 
@@ -270,8 +269,8 @@ def test_only_published_topic_and_card_ids_count_for_each_book_and_totals(browse
                 assert stats.nth(0).inner_text() == localized(1)
                 assert stats.nth(1).inner_text() == localized(2 if index == 2 else 1)
             summary = page.locator("#summary-grid .metric strong")
-            assert summary.nth(0).inner_text() == localized(12)
-            assert summary.nth(1).inner_text() == localized(13)
+            assert summary.nth(0).inner_text() == localized(11)
+            assert summary.nth(1).inner_text() == localized(12)
             assert errors == []
         finally:
             context.close()
@@ -356,7 +355,6 @@ PUBLISHED_READERS = {
     "baydawi-1-v1": "/Tafseer/Baydawi1AQU.html",
     "minhaj-1-v1": "/tazkiya/Minhaj1AQU.html",
     "nur-mubin-1-v1": "/aqeedah/NurMubin1AQU.html",
-    "nur-mubin-2-v1": "/aqeedah/NurMubin2AQU.html",
 }
 
 

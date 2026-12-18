@@ -15,7 +15,7 @@ HEAD = ('<script>(function(){var t;try{t=localStorage.getItem("mudhakarah-theme"
         'document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")})()</script>')
 PUBLIC = ("index.html", "fiqh.html", "hadith.html", "mantiq.html", "tazkiya.html", "aqeedah.html", "about.html", "team.html", "privacy.html",
           "portal.html", "Tafseer/index.html", "Tafseer/privacy.html", "Tafseer/summary.html")
-STUBS = ("404.html", "Tafseer/hadith.html", "Tafseer/admin.html")
+STUBS = ("404.html", "Tafseer/hadith.html", "Tafseer/admin.html", "aqeedah/NurMubin2AQU.html")
 CSS = ("public-pages.css", "portal.css")
 NOTE = ("المنصة الآن بالوضع الليلي",
         "هل تفضّل الوضع النهاري؟ يمكنك تغيير الوضع في أي وقت من زر القمر أعلى الصفحة.",
