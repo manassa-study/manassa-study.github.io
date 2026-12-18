@@ -10,7 +10,7 @@ def _check_coverage():
     assert seen == want, "متن ابن جزي غير مستوفى بالترتيب: %r" % sorted(set(want) ^ set(seen))[:10]
 _check_coverage()
 
-_CHS = (CH1, CH2, CH3, CH4)
+_CHS = (CH1, CH2, CH3, CH4, CH5, CH6, CH7, CH8, CH9)
 
 # خطة الدرس: ترقيم قطع المتن، وسطر «خطة الدرس» في «المقصود من الدرس».
 _ORD = "١٢٣٤٥٦٧٨٩"
@@ -41,5 +41,5 @@ def _ar(x, key=None):
         return {k: _ar(v, k) for k, v in x.items()}
     return x
 
-CH1, CH2, CH3, CH4 = (_ar(c) for c in _CHS)
+CH1, CH2, CH3, CH4, CH5, CH6, CH7, CH8, CH9 = (_ar(c) for c in _CHS)
 META, EX, TB, MM, CAPS, FC, QRAW = (_ar(v) for v in (META, EX, TB, MM, CAPS, FC, QRAW))
