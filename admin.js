@@ -12,7 +12,9 @@ var COURSES=[
  {key:"hidayat-hikma-v1",title:"هداية الحكمة",topic_total:22,card_total:163},
  {key:"hidaya-1-v1",title:"الهداية: الطهارات والصلاة",topic_total:37,card_total:122},
  {key:"baydawi-1-v1",title:"تفسير البيضاوي: الفاتحة والبقرة",topic_total:41,card_total:103},
- {key:"minhaj-1-v1",title:"منهاج العابدين: العلم والتوبة",topic_total:21,card_total:75}
+ {key:"minhaj-1-v1",title:"منهاج العابدين: العلم والتوبة",topic_total:21,card_total:75},
+ {key:"nur-mubin-1-v1",title:"النور المبين: الإلهيات",topic_total:19,card_total:69},
+ {key:"nur-mubin-2-v1",title:"النور المبين: النبوات",topic_total:17,card_total:76}
 ];
 var $=function(id){return document.getElementById(id)};
 var status=$("admin-status"),auth=$("admin-auth"),dashboard=$("admin-dashboard");

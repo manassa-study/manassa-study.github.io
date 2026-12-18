@@ -5,7 +5,7 @@
 <script>(function(){var t;try{t=localStorage.getItem("mudhakarah-theme")}catch(e){}document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>منصة المذاكرة</title>
-<meta name="description" content="منصة مذاكرة مجانية: التفسير وعلوم القرآن، وعلوم الحديث، والفقه وأصوله، والمنطق وعلم المناظرة، والتزكية والسلوك، بملخصات وخرائط ذهنية وبطاقات واختبارات.">
+<meta name="description" content="منصة مذاكرة مجانية: التفسير وعلوم القرآن، وعلوم الحديث، والفقه وأصوله، والمنطق وعلم المناظرة، والتزكية والسلوك، والعقيدة، بملخصات وخرائط ذهنية وبطاقات واختبارات.">
 <meta name="theme-color" content="#0b2a52">
 <meta property="og:title" content="منصة المذاكرة">
 <meta property="og:type" content="website">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ar_AR">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="og:description" content="منصة مذاكرة مجانية: التفسير وعلوم القرآن، وعلوم الحديث، والفقه وأصوله، والمنطق وعلم المناظرة، والتزكية والسلوك، بملخصات وخرائط ذهنية وبطاقات واختبارات.">
+<meta property="og:description" content="منصة مذاكرة مجانية: التفسير وعلوم القرآن، وعلوم الحديث، والفقه وأصوله، والمنطق وعلم المناظرة، والتزكية والسلوك، والعقيدة، بملخصات وخرائط ذهنية وبطاقات واختبارات.">
 <link rel="icon" href="https://manassa-study.github.io/Tafseer/favicon.png" type="image/png" sizes="48x48"><link rel="icon" href="https://manassa-study.github.io/Tafseer/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="https://manassa-study.github.io/Tafseer/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,6 +30,7 @@
   --green-1:#083d32; --green-2:#0f6450;
   --plum-1:#3a1235; --plum-2:#6d2f63;
   --emerald-1:#0a2e22; --emerald-2:#1d6b50;
+  --sapphire-1:#0b1f3d; --sapphire-2:#1f4e8c;
   --shadow:0 2px 4px rgba(11,42,82,.06),0 12px 32px rgba(11,42,82,.10);
   --f-title:"Aref Ruqaa","Scheherazade New",serif;
   --f-head:"Noto Kufi Arabic","Tajawal",sans-serif;
@@ -79,6 +80,7 @@ main{flex:1;width:100%;max-width:1040px;margin:-80px auto 0;padding:0 16px 48px;
 .card.plum .card-top{background:linear-gradient(150deg,var(--plum-2),var(--plum-1))}
 .card.bronze .card-top{background:linear-gradient(150deg,#8a4b14,#3b1d06)}
 .card.emerald .card-top{background:linear-gradient(150deg,var(--emerald-2),var(--emerald-1))}
+.card.sapphire .card-top{background:linear-gradient(150deg,var(--sapphire-2),var(--sapphire-1))}
 .card.blue .card-top{background:linear-gradient(150deg,var(--royal),var(--navy-2))}
 .badge{position:absolute;top:18px;left:18px;font-family:var(--f-head);font-size:12.5px;font-weight:600;padding:4px 12px;border-radius:999px;background:rgba(240,201,107,.16);color:var(--gold-2);border:1px solid rgba(240,201,107,.45)}
 .icon{position:absolute;top:18px;right:22px;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(240,201,107,.4);color:var(--gold-2)}
@@ -246,6 +248,13 @@ footer .du{font-family:var(--f-read);font-size:19px;color:var(--gold-ink);displa
         <span class="badge">كتاب واحد</span><h2>التزكية والسلوك</h2><p class="en">Spiritual Purification &amp; Conduct</p>
       </div>
       <div class="card-body"><p>كتب في تزكية النفس وطريق العبادة، أولها «منهاج العابدين» للإمام الغزالي: عقبة العلم وعقبة التوبة.</p><ul class="tags"><li>كتب تراثية</li><li><a href="/tazkiya/Minhaj1AQU.html">منهاج العابدين</a></li></ul><a class="go" href="/tazkiya.html">تصفح كتب العلم <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></div>
+    </article>
+    <article class="card reveal sapphire">
+      <div class="card-top">
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></span>
+        <span class="badge">كتاب واحد</span><h2>العقيدة</h2><p class="en">Islamic Creed</p>
+      </div>
+      <div class="card-body"><p>كتب في أصول الدين وعقائد الإيمان، أولها «النور المبين» لابن جزي: الإلهيات، ثم النبوات والملائكة والصحابة.</p><ul class="tags"><li>كتب تراثية</li><li><a href="/aqeedah/NurMubin1AQU.html">النور المبين: الإلهيات</a></li><li><a href="/aqeedah/NurMubin2AQU.html">النور المبين: النبوات</a></li></ul><a class="go" href="/aqeedah.html">تصفح كتب العلم <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></div>
     </article>
   </div>
   <section class="about reveal" id="about">

@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "slug": "nur-mubin-1",
+  "title": "النور المبين في قواعد عقائد الدين",
+  "output": "aqeedah/NurMubin1AQU.html",
+  "og_image": "aqeedah/og-nur-mubin.jpg",
+  "description": "«النور المبين في قواعد عقائد الدين» للإمام ابن جزي الكلبي الغرناطي، الجزء الأول: مقدمة المصنف والقاعدة الأولى في الإلهيات: إثبات وجود الله، والتوحيد، والصفات، والتنزيه. متن ابن جزي قطعة قطعة، وتحت كل قطعة شرح مبسّط من كلامه في «التسهيل»، مع جداول وخرائط وبطاقات واختبارات، على منصة المذاكرة.",
+  "storage_key": "nur-mubin-1-v1",
+  "welcome_session_key": "nurmubin-wel",
+  "brand_mark": "ن",
+  "page_range": "ص 5 - 60",
+  "structure_summary": "المدخل والقاعدة الأولى في الإلهيات · تسعة عشر درساً · ",
+  "content": {
+    "loader": "python",
+    "files": ["matn.py", "n1.py", "n2.py", "n3.py", "n4.py", "n6.py", "n7.py", "n8.py", "n9.py"],
+    "symbols": {
+      "meta": "META",
+      "cards": "FC",
+      "questions": "QRAW",
+      "examples": "EX",
+      "tables": "TB",
+      "maps": "MM",
+      "capsules": "CAPS"
+    },
+    "chapters": [
+      {"symbol": "CH1", "quiz_name": "المدخل ومقدمة المصنف"},
+      {"symbol": "CH2", "quiz_name": "إثبات وجود الله"},
+      {"symbol": "CH3", "quiz_name": "التوحيد"},
+      {"symbol": "CH4", "quiz_name": "الصفات والتنزيه"}
+    ],
+    "extras": []
+  },
+  "quiz": {"shuffle": "sequential", "seed": 741},
+  "labels": {
+    "examples_title": "الشواهد من القرآن والسنة",
+    "examples_short": "الشواهد",
+    "examples_count_noun": "شاهداً",
+    "examples_in_lesson": "شواهد هذا الدرس",
+    "review_subtitle": "وجود الله والتوحيد والصفات والتنزيه والشواهد في مكان واحد"
+  },
+  "welcome": {
+    "aim": "معرفة الله بالدليل مع الإمام ابن جزي: إثبات وجوده، ووحدانيته، وصفاته، وتنزيهه، بأدلة مأخوذة من القرآن",
+    "study_line": "قراءة الدروس بالترتيب: متن ابن جزي قطعة قطعة، وتحت كل قطعة شرحها، ثم الجداول وأسئلة الدرس"
+  },
+  "search": {
+    "placeholder": "ابحث: الفطرة، الحدوث، التمانع، النصارى، المجوس، الطبيعة، الصفات، القيوم، التنزيه، التسليم...",
+    "suggestions": ["المسالك", "الحدوث", "الفطرة", "التمانع", "النصارى", "الأصنام", "المجوس", "الطبيعة", "الصفات", "التسليم"]
+  },
+  "theme": {
+    "light": {
+      "accent": "#1f4e8c",
+      "accent_ink": "#ffffff",
+      "accent_soft": "#dde7f5",
+      "hero_1": "#0b1f3d",
+      "hero_2": "#1f4e8c",
+      "paper": "#f3f6fa",
+      "surface": "#ffffff",
+      "surface_2": "#e4eaf3",
+      "line": "#c6d3e5"
+    },
+    "dark": {
+      "accent": "#8db8ef",
+      "accent_ink": "#071a33",
+      "accent_soft": "#13253d",
+      "hero_1": "#060f1d",
+      "hero_2": "#10294b",
+      "paper": "#0a0f17",
+      "surface": "#111925",
+      "surface_2": "#17212f",
+      "line": "#26354a"
+    },
+    "browser_theme_color": "#0b1f3d"
+  },
+  "features": {"block_kinds": true, "book_parts": true}
+}

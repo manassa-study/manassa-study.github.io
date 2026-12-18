@@ -13,7 +13,7 @@ import pytest
 REPO = Path(__file__).resolve().parents[2]
 HEAD = ('<script>(function(){var t;try{t=localStorage.getItem("mudhakarah-theme")}catch(e){}'
         'document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")})()</script>')
-PUBLIC = ("index.html", "fiqh.html", "hadith.html", "mantiq.html", "tazkiya.html", "about.html", "team.html", "privacy.html",
+PUBLIC = ("index.html", "fiqh.html", "hadith.html", "mantiq.html", "tazkiya.html", "aqeedah.html", "about.html", "team.html", "privacy.html",
           "portal.html", "Tafseer/index.html", "Tafseer/privacy.html", "Tafseer/summary.html")
 STUBS = ("404.html", "Tafseer/hadith.html", "Tafseer/admin.html")
 CSS = ("public-pages.css", "portal.css")
