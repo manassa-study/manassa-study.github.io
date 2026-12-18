@@ -1,4 +1,5 @@
--- Add النور المبين (القاعدة الأولى في الإلهيات), course key nur-mubin-1-v1 (19 topics, 69 cards), to the admin
+-- Add النور المبين, part 1 (القاعدة الأولى في الإلهيات, course key nur-mubin-1-v1, 19 topics, 69 cards) and
+-- part 2 (القاعدة الثانية في النبوات, course key nur-mubin-2-v1, 17 topics, 76 cards), to the admin
 -- dashboard and to per-course visit tracking. Only the course lists change.
 BEGIN;
 
@@ -14,7 +15,8 @@ ALTER TABLE public.course_activity ADD CONSTRAINT course_activity_course_check C
   'hidaya-1-v1',
   'baydawi-1-v1',
   'minhaj-1-v1',
-  'nur-mubin-1-v1'
+  'nur-mubin-1-v1',
+  'nur-mubin-2-v1'
 ));
 
 CREATE OR REPLACE FUNCTION public.record_course_visit(p_course text)
@@ -42,7 +44,8 @@ BEGIN
     'hidaya-1-v1',
     'baydawi-1-v1',
   'minhaj-1-v1',
-  'nur-mubin-1-v1'
+  'nur-mubin-1-v1',
+  'nur-mubin-2-v1'
   ) THEN
     RAISE EXCEPTION 'Unknown course' USING ERRCODE = '22023';
   END IF;
@@ -93,7 +96,8 @@ BEGIN
       ('hidaya-1-v1'::text, 37, 122),
       ('baydawi-1-v1'::text, 41, 103),
       ('minhaj-1-v1'::text, 21, 75),
-      ('nur-mubin-1-v1'::text, 19, 69)
+      ('nur-mubin-1-v1'::text, 19, 69),
+      ('nur-mubin-2-v1'::text, 17, 76)
   )
   SELECT
     u.id,

@@ -15,7 +15,8 @@ var BOOKS=[
  {key:"hidaya-1-v1",title:"الهداية: الطهارات والصلاة",href:"/fiqh/Hidaya1AQU.html",topicIds:idsThrough("t",37),cardIds:idsThrough("",122)},
  {key:"baydawi-1-v1",title:"تفسير البيضاوي: الفاتحة والبقرة",href:"/Tafseer/Baydawi1AQU.html",topicIds:idsThrough("t",41),cardIds:idsThrough("",103)},
  {key:"minhaj-1-v1",title:"منهاج العابدين: العلم والتوبة",href:"/tazkiya/Minhaj1AQU.html",topicIds:idsThrough("t",21),cardIds:idsThrough("",75)},
- {key:"nur-mubin-1-v1",title:"النور المبين: الإلهيات",href:"/aqeedah/NurMubin1AQU.html",topicIds:idsThrough("t",19),cardIds:idsThrough("",69)}
+ {key:"nur-mubin-1-v1",title:"النور المبين: الإلهيات",href:"/aqeedah/NurMubin1AQU.html",topicIds:idsThrough("t",19),cardIds:idsThrough("",69)},
+ {key:"nur-mubin-2-v1",title:"النور المبين: النبوات",href:"/aqeedah/NurMubin2AQU.html",topicIds:idsThrough("t",17),cardIds:idsThrough("",76)}
 ];
 var $=function(id){return document.getElementById(id)};
 var client=null,currentUser=null,currentSessionKey=undefined,sessionGeneration=0,activeRequest=null,renderedSessionKey=null,authEventSeen=false;

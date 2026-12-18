@@ -9,8 +9,8 @@
   and stray letters mixed into the text, and unreliable harakat.
 - **Scope (part 1):** المدخل from the editor's introduction and ترجمة المصنف (ص ٥ - ١٣), مقدمة المصنف
   (ص ٢١ - ٢٢) and القاعدة الأولى في الإلهيات (ص ٢٣ - ٦٠): إثبات وجود الله، التوحيد، الصفات والتنزيه.
-  القاعدة الثانية (ص ٦١ - ٨٦), القاعدة الثالثة (ص ٨٧ - ١٠٦) and الخاتمة (ص ١٠٧ - ١١٣) can be added later as
-  new parts with new IDs.
+  القاعدة الثانية (ص ٦١ - ٨٦) is part 2, `books/nur-mubin-2`. القاعدة الثالثة (ص ٨٧ - ١٠٦) and الخاتمة
+  (ص ١٠٧ - ١١٣) can be added later as a new part with new IDs.
 - **Page numbering:** «ص N» is the printed page of the edition (Word page index + 1).
 
 ## How the text is kept faithful
@@ -22,9 +22,9 @@
   `{sura:ayah[-ayah]|first words|last words}` and filled in, vocalised, from the Mushaf text
   (fawazahmed0/quran-api, `ara-quransimple`) by `source/ayat.py`, so no ayah is typed by hand.
 - `source/make_matn.py` turns it into `content/matn.py` (92 units, each `(first page, last page, text)`).
-  Given the docx it also checks, page by page, that at least 90% of the cleaned words (ayat left out) appear
-  in the OCR of that page or its neighbours, so nothing is invented while cleaning (lowest page ص ٥١ at
-  90.9%; the rest are OCR repairs). Run:
+  Given the docx it also checks, page by page, that at least 95% of the cleaned words (ayat left out, since
+  they come from the Mushaf) appear in the OCR of that page or its neighbours, so nothing is invented while
+  cleaning (lowest page ص ٢٥ at 96.4%; the rest are OCR repairs). Run:
   `python3 -I books/nur-mubin-1/source/make_matn.py books/nur-mubin-1/source/text.src.txt books/nur-mubin-1/content/matn.py QURAN.json BOOK.docx`
   where `QURAN.json` is `https://raw.githubusercontent.com/fawazahmed0/quran-api/1/editions/ara-quransimple.json`.
 - Repairs where the scan is clearly wrong: «فهو عبده» (scan: غيره), «كمالك» (scan: كذلك), «شريك خالقه»,

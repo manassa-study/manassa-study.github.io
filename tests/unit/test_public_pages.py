@@ -12,6 +12,7 @@ READERS = (
     "Tafseer/Baydawi1AQU.html",
     "tazkiya/Minhaj1AQU.html",
     "aqeedah/NurMubin1AQU.html",
+    "aqeedah/NurMubin2AQU.html",
     "mantiq/MunazaraRashidiyaAQU.html",
 )
 
@@ -146,6 +147,7 @@ def test_student_portal_is_linked_and_reads_existing_progress_only():
         ("baydawi-1-v1", "/Tafseer/Baydawi1AQU.html"),
         ("minhaj-1-v1", "/tazkiya/Minhaj1AQU.html"),
         ("nur-mubin-1-v1", "/aqeedah/NurMubin1AQU.html"),
+        ("nur-mubin-2-v1", "/aqeedah/NurMubin2AQU.html"),
         ("munazara-rashidiya-v1", "/mantiq/MunazaraRashidiyaAQU.html"),
         ("tafsir-muqaran-v1", "/Tafseer/TafseerMaqaranAQU.html"),
         ("takhreej-asaneed-v1", "/hadith/TakhreejAsaneedAQU.html"),

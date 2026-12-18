@@ -20,6 +20,7 @@ READERS = (
     "Tafseer/Baydawi1AQU.html",
     "tazkiya/Minhaj1AQU.html",
     "aqeedah/NurMubin1AQU.html",
+    "aqeedah/NurMubin2AQU.html",
 )
 
 

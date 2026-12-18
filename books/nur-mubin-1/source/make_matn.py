@@ -17,7 +17,7 @@ QURAN.json: ara-quransimple.json من https://github.com/fawazahmed0/quran-api (
 فنُقل المتن صفحةً صفحة بلا تشكيل (الشكل في المسح كثير الخطأ)، وحُذفت الحواشي (يُستفاد منها في الشرح)،
 وأُخذت الآيات من المصحف. وما بين [ ] كلمة سقطت من المسح وأُثبتت من السياق.
 
-إذا أُعطي مسار الوورد، يقيس السكربت لكل صفحة نسبة كلمات النص المصحَّح الموجودة في نص المسح لتلك الصفحة
+إذا أُعطي مسار الوورد، يقيس السكربت لكل صفحة نسبة كلمات النص المصحَّح (بلا الآيات، فهي من المصحف) الموجودة في نص المسح لتلك الصفحة
 (وما يجاورها)، ويفشل إن نزلت عن الحد؛ فلا يدخل المتن كلام غير موجود في الكتاب.
 """
 import json, os, re, sys, zipfile
@@ -80,7 +80,7 @@ if DOCX:
     for line in TEXT.split("\n"):
         m = re.match(r"^== (\d+)$", line)
         if m: page = int(m.group(1)); continue
-        bypage.setdefault(page, []).extend(toks(line))
+        bypage.setdefault(page, []).extend(toks(re.sub(r"﴿[^﴾]*﴾", " ", line)))   # الآيات من المصحف لا من المسح
     worst = 1
     for p, ws in sorted(bypage.items()):
         ocr = set()
@@ -89,4 +89,4 @@ if DOCX:
         hit = sum(1 for w in ws if w in ocr) / max(1, len(ws))
         worst = min(worst, hit)
         print("ص %d: %d كلمة، %.1f%% منها في المسح" % (p, len(ws), 100 * hit))
-    assert worst >= 0.90, "صفحة بعيدة عن المسح: راجع النص"   # أدنى صفحة ٩٠٫٩٪ (ص ٥١: إحدى عشرة كلمة)، والباقي فوق ٩٢٪
+    assert worst >= 0.95, "صفحة بعيدة عن المسح: راجع النص"   # أدنى صفحة ٩٦٫٤٪ (ص ٢٥)
